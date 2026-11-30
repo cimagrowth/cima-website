@@ -202,7 +202,10 @@ export function applySiteCopy(map: GrowthosMap): GrowthosMap {
   const features = stages.reduce((n, s) => n + s.features.length, 0);
   const leaks = stages.reduce((n, s) => n + s.leaks.length, 0);
   const foundation = map.foundation.map((f) => ({ ...f, name: SITE_FOUNDATION_NAMES[f.name] ?? f.name }));
-  return { ...map, stages, foundation, totals: { ...map.totals, features, leaks } };
+  // Measure is stage 9: it sits in stage_order, not in stages. Counting it here
+  // keeps the total right even when the bundled snapshot predates nine stages.
+  const stageCount = stages.length + (map.stage_order.some((o) => o.stage_key === "measure") ? 1 : 0);
+  return { ...map, stages, foundation, totals: { ...map.totals, stages: stageCount, features, leaks } };
 }
 
 export const getGrowthosMap = unstable_cache(
