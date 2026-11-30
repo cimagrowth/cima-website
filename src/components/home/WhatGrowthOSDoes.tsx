@@ -57,7 +57,7 @@ export function JourneyCards({ does }: { does: HomeCopy["story"]["does"] }) {
         <div className="flex flex-col gap-2">
           <p className="text-lg font-bold text-teal-deep">{does.ehr}</p>
           <Link href="/map" className="self-start text-base font-semibold text-teal underline underline-offset-2">
-            See all eight stages on the GrowthOS Map
+            See all nine stages on the GrowthOS Map
           </Link>
         </div>
       </div>

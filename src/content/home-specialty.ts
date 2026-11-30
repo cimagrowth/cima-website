@@ -1,5 +1,6 @@
 import { KEEP_COPY } from "@/content/map-copy";
 import type { Specialty } from "@/content/specialty";
+import { AUDIT_NAME } from '@/content/audit';
 
 // Home page copy per specialty. Fertility holds today's strings, moved verbatim
 // from the home sections. The live Map data (stage names, leaks, features) is
@@ -282,23 +283,23 @@ export const HOME_COPY: Record<Specialty, HomeCopy> = {
   },
 };
 
-/** The Leak Map call to action, used on every page that shows it. */
+/** The Clinic Growth Audit call to action, used on every page that shows it. LEAK_CTA is an internal name. */
 export const LEAK_CTA: Record<Specialty, { title: string; body: string }> = {
   fertility: {
     title: "Find out where your clinic is losing patients.",
-    body: "Your free Leak Map shows where patients drop off, benchmarked against clinics on GrowthOS, and what it is worth to fix. It lands in your inbox in a few minutes.",
+    body: `Your free ${AUDIT_NAME} shows where patients drop off across all nine stages, and what one more patient is worth to your clinic. It lands in your inbox in a few minutes.`,
   },
   aesthetics: {
     title: "Find out where your med spa is losing clients.",
-    body: "Your free Leak Map shows where clients drop off, benchmarked against clinics on GrowthOS, and what it is worth to fix. It lands in your inbox in a few minutes.",
+    body: `Your free ${AUDIT_NAME} shows where clients drop off across all nine stages, and what one more client is worth to your med spa. It lands in your inbox in a few minutes.`,
   },
   // The fertility strings are already neutral.
   regenerative: {
     title: "Find out where your clinic is losing patients.",
-    body: "Your free Leak Map shows where patients drop off, benchmarked against clinics on GrowthOS, and what it is worth to fix. It lands in your inbox in a few minutes.",
+    body: `Your free ${AUDIT_NAME} shows where patients drop off across all nine stages, and what one more patient is worth to your clinic. It lands in your inbox in a few minutes.`,
   },
   wellness: {
     title: "Find out where your practice is losing patients.",
-    body: "Your free Leak Map shows where patients drop off, benchmarked against clinics on GrowthOS, and what it is worth to fix. It lands in your inbox in a few minutes.",
+    body: `Your free ${AUDIT_NAME} shows where patients drop off across all nine stages, and what one more patient is worth to your clinic. It lands in your inbox in a few minutes.`,
   },
 };

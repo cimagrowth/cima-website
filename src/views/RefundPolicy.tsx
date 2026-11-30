@@ -33,7 +33,7 @@ const RefundPolicy = () => {
           <h2>4. Contact</h2>
           <p>
             Cima Growth Solutions, LLC<br />
-            3467 Trexler Blvd, Allentown, PA 18104<br />
+            964 Spring White Drive, Breinigsville, PA 18031<br />
             <a href="mailto:support@cimagrowth.com">support@cimagrowth.com</a>
           </p>
         </article>

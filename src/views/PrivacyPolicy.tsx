@@ -476,8 +476,8 @@ const PrivacyPolicy = () => {
           <h2>22. Contact Information</h2>
           <p>
             Cima Growth Solutions LLC<br />
-            3467 Trexler Blvd<br />
-            Allentown, PA 18104<br />
+            964 Spring White Drive<br />
+            Breinigsville, PA 18031<br />
             Phone: +1-484-480-9296<br />
             Email: support@cimagrowth.com
           </p>

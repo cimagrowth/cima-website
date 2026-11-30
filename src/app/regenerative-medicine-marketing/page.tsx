@@ -10,6 +10,7 @@ import {
 import { specializeMap } from '@/lib/specialty-map';
 import MapStrip from '@/components/map/MapStrip';
 import { buildSolutionSchema } from '@/lib/solution-jsonld';
+import { AUDIT_CTA, AUDIT_URL } from '@/content/audit';
 
 const SLUG = 'regenerative-medicine-marketing';
 const TITLE = 'Regenerative Medicine Marketing Software for Clinics | Cima';
@@ -180,7 +181,7 @@ const content: SolutionLandingProps = {
     // Filled from live platform figures in Page().
     body: '',
     primaryCta: { label: 'Book a Demo', href: '/demo' },
-    secondaryCta: { label: 'Get your free Leak Map', href: '/growth' },
+    secondaryCta: { label: AUDIT_CTA, href: AUDIT_URL },
   },
 };
 

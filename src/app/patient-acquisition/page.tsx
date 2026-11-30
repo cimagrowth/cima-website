@@ -3,6 +3,7 @@ import SolutionLanding, { type SolutionLandingProps } from '@/views/SolutionLand
 import { getGrowthosMap } from '@/lib/growthos-map';
 import MapStrip from '@/components/map/MapStrip';
 import { buildSolutionSchema } from '@/lib/solution-jsonld';
+import { AUDIT_CTA, AUDIT_URL } from '@/content/audit';
 
 const SLUG = 'patient-acquisition';
 const TITLE = 'Patient Acquisition Software for Specialty Clinics';
@@ -185,7 +186,7 @@ const content: SolutionLandingProps = {
     heading: 'See patient acquisition run end to end.',
     body: 'Thirty minutes. See how GrowthOS answers inquiries and helps your staff rebook patients, not a generic demo.',
     primaryCta: { label: 'Book a Demo', href: '/demo' },
-    secondaryCta: { label: 'Get your free Leak Map', href: '/growth' },
+    secondaryCta: { label: AUDIT_CTA, href: AUDIT_URL },
   },
 };
 

@@ -30,6 +30,7 @@ import {
   X,
   Minus,
 } from "lucide-react";
+import { AUDIT_CTA } from '@/content/audit';
 
 type Capability = {
   icon: typeof Users;
@@ -251,7 +252,7 @@ const Product = () => {
                   variant="hero-outline"
                   size="xl"
                 >
-                  Get your free Leak Map
+                  {AUDIT_CTA}
                 </Button>
               </Link>
             </div>
@@ -566,7 +567,7 @@ const Product = () => {
                   size="xl"
                   className="border border-paper/40 bg-transparent text-paper hover:bg-paper/10"
                 >
-                  Get your free Leak Map
+                  {AUDIT_CTA}
                 </Button>
               </Link>
             </div>

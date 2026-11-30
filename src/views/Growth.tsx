@@ -5,7 +5,6 @@ import {
   Loader2,
   ArrowRight,
   Map,
-  Calculator,
   CircleDollarSign,
   MapPin,
   ListOrdered,
@@ -15,6 +14,7 @@ import RevenueStep from '@/components/growth/RevenueStep';
 import { FORM_SPECIALTY_VALUES } from '@/content/specialty-pages';
 import { useSpecialty } from '@/contexts/SpecialtyContext';
 import { currentPageUrl, getAttribution, pushLeadEvent } from '@/lib/attribution';
+import { AUDIT_CTA_SHORT, AUDIT_NAME } from '@/content/audit';
 
 declare global {
   interface Window {
@@ -117,17 +117,12 @@ const whatYouGet = [
   {
     icon: Map,
     title: 'Your GrowthOS Map',
-    body: 'All eight stages of your patient journey, from the first search to years after treatment, each marked open, at risk or healthy.',
-  },
-  {
-    icon: Calculator,
-    title: 'Your 90-Day Recovery Number',
-    body: 'The consults you are leaving on the table, and what they are worth, with the method shown.',
+    body: 'All nine stages of your patient journey, from the first search to years after treatment, each marked open, at risk or healthy.',
   },
   {
     icon: CircleDollarSign,
-    title: 'What the leak costs',
-    body: 'Your lost consults turned into dollars at your own prices and service mix. Every assumption is shown.',
+    title: 'What one more patient is worth',
+    body: 'If you add your services and prices, we show what each extra consult that starts treatment is worth to your clinic. Every assumption is shown.',
   },
   {
     icon: MapPin,
@@ -268,7 +263,7 @@ const mapQuestions: MapQuestion[] = [
   },
   {
     name: 'map_measure',
-    stage: 'Measure',
+    stage: '9 · Measure',
     question: 'Can you see how many patients you lose at each step, from first inquiry to starting treatment?',
     options: [
       { value: 'Yes, by stage', label: 'Yes, for each step' },
@@ -331,7 +326,7 @@ function MapQuestionField({ q, disabled }: { q: MapQuestion; disabled: boolean }
 // A2P 10DLC / TCR compliant opt-in disclosure. Kept as a single source of
 // truth so the exact text shown to the user is also recorded with consent.
 const SMS_CONSENT_TEXT =
-  'I agree to receive text messages from Cima Growth Solutions at the mobile number provided about my Patient Leakage Audit, my results, and related follow-up. Up to 6 messages per month. Consent is not a condition of any purchase or service. Message and data rates may apply. Reply STOP to opt out, HELP for help.';
+  `I agree to receive text messages from Cima Growth Solutions at the mobile number provided about my ${AUDIT_NAME}, my results, and related follow-up. Up to 6 messages per month. Consent is not a condition of any purchase or service. Message and data rates may apply. Reply STOP to opt out, HELP for help.`;
 
 const labelClasses = 'mb-2 block font-ui text-sm font-medium text-teal-deep';
 const controlClasses =
@@ -496,7 +491,7 @@ export default function Growth({ mapPreview }: { mapPreview?: ReactNode } = {}) 
                 className="group"
                 onClick={scrollToForm}
               >
-                Get My Free Audit
+                {AUDIT_CTA_SHORT}
                 <ArrowRight className="ml-1 h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Button>
               <p className="font-body text-sm text-teal-deep/70 max-w-2xl">
@@ -510,7 +505,7 @@ export default function Growth({ mapPreview }: { mapPreview?: ReactNode } = {}) 
       {/* What you get */}
       <section className="section-padding bg-background relative overflow-hidden">
         <div className="container-wide relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-5xl mx-auto">
             {whatYouGet.map((card) => {
               const Icon = card.icon;
               return (
@@ -534,7 +529,7 @@ export default function Growth({ mapPreview }: { mapPreview?: ReactNode } = {}) 
 
           {/* Proof line */}
           <p className="mt-10 md:mt-12 mx-auto max-w-3xl text-center font-body text-base md:text-lg text-teal-deep/80 leading-relaxed">
-            Benchmarked against anonymized inquiry data from GrowthOS clinic accounts, plus published research for your specialty and US Census, CDC and Google data for your area.
+            Built from your own answers, plus published research for your specialty and US Census, CDC and Google data for your area.
           </p>
           <p className="mt-2 text-center font-body text-sm text-teal-deep/70">
             Market data covers US clinics.
@@ -569,7 +564,7 @@ export default function Growth({ mapPreview }: { mapPreview?: ReactNode } = {}) 
               <>
                 <div className="mb-8 text-center">
                   <h2 className="font-display text-[clamp(28px,4vw,44px)] font-semibold tracking-tight text-teal-deep leading-tight mb-4">
-                    Get My Free Audit
+                    {AUDIT_CTA_SHORT}
                   </h2>
                   <p className="font-body text-base md:text-lg text-teal-deep/80 leading-relaxed">
                     Free audit. Your report arrives in your inbox in a few minutes.
@@ -1013,11 +1008,11 @@ export default function Growth({ mapPreview }: { mapPreview?: ReactNode } = {}) 
                           Sending...
                         </>
                       ) : (
-                        'Get My Free Audit'
+                        AUDIT_CTA_SHORT
                       )}
                     </Button>
                     <p className="mt-4 font-body text-sm text-teal-deep/75">
-                      Your report arrives in your inbox in a few minutes. Add your services on the next screen to see your leak in dollars. No spam. No obligation.
+                      Your report arrives in your inbox in a few minutes. Add your services on the next screen to see what one more patient is worth. No spam. No obligation.
                     </p>
                   </div>
                   </div>

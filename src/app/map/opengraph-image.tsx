@@ -10,6 +10,6 @@ export default function Image() {
   return renderOgCard({
     eyebrow: 'The GrowthOS Map',
     title: 'No patient falls through the cracks, from first search to years after treatment.',
-    sub: 'Eight stages, from the first search to the last stored embryo.',
+    sub: 'Nine stages, from the first search to measuring every step.',
   });
 }

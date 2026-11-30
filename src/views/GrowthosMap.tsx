@@ -16,7 +16,9 @@ import StageDetail from "@/components/map/StageDetail";
 import SourcesList from "@/components/map/SourcesList";
 import IntegrationsPanel from "@/components/map/IntegrationsPanel";
 import { SetupSteps } from "@/components/home/SetupSteps";
+// LeakMapCTA is an internal component name; visitors see "Clinic Growth Audit".
 import LeakMapCTA from "@/components/home/LeakMapCTA";
+import { AUDIT_CTA } from '@/content/audit';
 
 export default async function GrowthosMapView() {
   const [map, stats] = await Promise.all([getGrowthosMap(), getPlatformStats()]);
@@ -37,6 +39,8 @@ function MapBody({ map, stats, specialty }: { map: GrowthosMap; stats: PlatformS
     .filter((o) => o.in_journey)
     .map((o) => map.stages.find((s) => s.stage_key === o.stage_key))
     .filter((s): s is NonNullable<typeof s> => !!s);
+  // Measure is the ninth stage: it times every stage before it.
+  const measureNumber = journey.length + 1;
 
   return (
     <>
@@ -56,7 +60,7 @@ function MapBody({ map, stats, specialty }: { map: GrowthosMap; stats: PlatformS
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link href="/growth" className={BTN_PRIMARY}>
-                Get your free Leak Map
+                {AUDIT_CTA}
               </Link>
               <Link href="/demo" className={BTN_OUTLINE}>
                 Book a demo
@@ -65,8 +69,18 @@ function MapBody({ map, stats, specialty }: { map: GrowthosMap; stats: PlatformS
           </div>
           <nav aria-label="Stages on this page" className="rounded-[22px] bg-teal-deep p-6 text-paper lg:col-span-5">
             <ol className="flex flex-col gap-1">
-              {map.stage_order.filter((o) => o.stage_key !== "measure").map((o) => {
+              {map.stage_order.map((o) => {
                 const stage = map.stages.find((s) => s.stage_key === o.stage_key);
+                if (o.stage_key === "measure") {
+                  return (
+                    <li key={o.stage_key}>
+                      <a href="#measure" className="flex min-h-[44px] items-center gap-3 rounded-lg px-2 hover:bg-paper/10">
+                        <span className="w-6 text-[13px] font-bold text-mist">{measureNumber}</span>
+                        <span className="flex-1 font-semibold">{measure?.name ?? "Measure"}</span>
+                      </a>
+                    </li>
+                  );
+                }
                 return (
                   <li key={o.stage_key}>
                     <a
@@ -113,7 +127,7 @@ function MapBody({ map, stats, specialty }: { map: GrowthosMap; stats: PlatformS
         </div>
       </section>
 
-      {/* The eight stages */}
+      {/* The nine stages: 1 to 8 here, Measure (stage 9) below */}
       {journey.map((stage, i) => (
         <section
           key={stage.stage_key}
@@ -137,7 +151,7 @@ function MapBody({ map, stats, specialty }: { map: GrowthosMap; stats: PlatformS
       <section id="measure" aria-labelledby="measure-title" className="scroll-mt-24 border-t border-sand py-16 md:py-20">
         <div className={`${WRAP} flex flex-col gap-8`}>
           <div className="flex max-w-3xl flex-col gap-4">
-            <Eyebrow>Around the journey</Eyebrow>
+            <Eyebrow>Stage {measureNumber} · Around the journey</Eyebrow>
             <H2 id="measure-title" className="text-teal-deep">{measure?.name ?? "Measure"}</H2>
             <p className="text-[17px] leading-relaxed text-teal-deep/80">
               Reports, funnel stages and goals time every stage of the Map, so you see where{" "}

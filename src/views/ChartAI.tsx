@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { AUDIT_CTA } from '@/content/audit';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -118,7 +119,7 @@ const CTAButtons = () => (
     </Link>
     <Link href="/growth">
       <Button variant="hero-outline" size="lg">
-        Get your free Leak Map
+        {AUDIT_CTA}
       </Button>
     </Link>
   </div>
@@ -354,7 +355,7 @@ const ChartAI = () => {
                   size="lg"
                   className="border border-paper/40 bg-transparent text-paper hover:bg-paper/10"
                 >
-                  Get your free Leak Map
+                  {AUDIT_CTA}
                 </Button>
               </Link>
             </div>

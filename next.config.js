@@ -52,6 +52,8 @@ const nextConfig = {
         destination: 'https://cimagrowth.com/:path*',
         permanent: true,
       },
+      // The old free tools page now goes to the Clinic Growth Audit. /audit/welcome stays live.
+      { source: '/audit', destination: '/growth?utm_source=redirect&utm_medium=legacy-link&utm_campaign=audit', permanent: true },
       { source: '/home-6335', destination: '/', permanent: true },
       { source: '/demo870629', destination: '/demo', permanent: true },
       { source: '/demo-4386', destination: '/demo', permanent: true },

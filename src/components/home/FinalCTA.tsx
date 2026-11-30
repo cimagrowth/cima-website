@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import { AUDIT_CTA, AUDIT_NAME, AUDIT_URL } from '@/content/audit';
 
 type CtaLink = {
   label: string;
@@ -18,11 +19,11 @@ interface FinalCTAProps {
   ctas?: CtaLink[];
 }
 
-const DEFAULT_HEADING = "The Patient Leakage Audit";
+const DEFAULT_HEADING = `The ${AUDIT_NAME}`;
 const DEFAULT_DESCRIPTION =
-  "Free audit. Compare your lead-to-consult rate against anonymized GrowthOS benchmarks, map your leak stages, and see the projected recovery. Your report arrives in your inbox in a few minutes.";
+  "Free audit. See all nine stages of your patient journey, where patients drop off, and what one more patient is worth to your clinic. Your report arrives in your inbox in a few minutes.";
 const DEFAULT_CTAS: CtaLink[] = [
-  { label: "Get Your Free Audit", href: "/growth", variant: "hero" },
+  { label: AUDIT_CTA, href: AUDIT_URL, variant: "hero" },
   { label: "See the GrowthOS Map", href: "/map", variant: "hero-outline" },
 ];
 

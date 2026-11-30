@@ -242,18 +242,18 @@ export const FOUNDATION_OVERRIDES: Record<OtherSpecialty, Record<string, Feature
 export const MAP_INTRO: Record<Specialty, { h1: string; body: string }> = {
   fertility: {
     h1: "No patient falls through the cracks, from first search to years after treatment.",
-    body: "When clinics get busy, patients stop hearing from you. Patient leakage happens in the gaps between stages: the inquiry nobody answers, the consult that never becomes a commitment, the embryos that stay in storage while the patient goes quiet. GrowthOS automates everything that happens to a patient outside the lab, across eight stages, so you get more patients and more revenue in less staff time.",
+    body: "When clinics get busy, patients stop hearing from you. Patient leakage happens in the gaps between stages: the inquiry nobody answers, the consult that never becomes a commitment, the embryos that stay in storage while the patient goes quiet. GrowthOS automates everything that happens to a patient outside the lab, across nine stages, so you get more patients and more revenue in less staff time.",
   },
   aesthetics: {
     h1: "No client falls through the cracks, from first search to the next touch-up.",
-    body: "When med spas get busy, clients stop hearing from you. Client leakage happens in the gaps between stages: the inquiry nobody answers, the consult that never becomes a booked treatment, the package that sits half used while the client books elsewhere. GrowthOS automates everything that happens to a client outside the treatment room, across eight stages, so you get more clients and more revenue in less staff time.",
+    body: "When med spas get busy, clients stop hearing from you. Client leakage happens in the gaps between stages: the inquiry nobody answers, the consult that never becomes a booked treatment, the package that sits half used while the client books elsewhere. GrowthOS automates everything that happens to a client outside the treatment room, across nine stages, so you get more clients and more revenue in less staff time.",
   },
   regenerative: {
     h1: "No patient falls through the cracks, from first search to the final follow-up.",
-    body: "When clinics get busy, patients stop hearing from you. Patient leakage happens in the gaps between stages: the inquiry nobody answers, the consult that never becomes a booked protocol, the banked cells and unfinished series while the patient goes quiet. GrowthOS automates everything that happens to a patient outside the treatment room, across eight stages, so you get more patients and more revenue in less staff time.",
+    body: "When clinics get busy, patients stop hearing from you. Patient leakage happens in the gaps between stages: the inquiry nobody answers, the consult that never becomes a booked protocol, the banked cells and unfinished series while the patient goes quiet. GrowthOS automates everything that happens to a patient outside the treatment room, across nine stages, so you get more patients and more revenue in less staff time.",
   },
   wellness: {
     h1: "No patient falls through the cracks, from first search to the next visit.",
-    body: "When practices get busy, patients stop hearing from you. Patient leakage happens in the gaps between stages: the inquiry nobody answers, the first visit that never becomes a started program, the membership that lapses while the patient drifts away. GrowthOS automates everything that happens to a patient outside the treatment room, across eight stages, so you get more patients and more revenue in less staff time.",
+    body: "When practices get busy, patients stop hearing from you. Patient leakage happens in the gaps between stages: the inquiry nobody answers, the first visit that never becomes a started program, the membership that lapses while the patient drifts away. GrowthOS automates everything that happens to a patient outside the treatment room, across nine stages, so you get more patients and more revenue in less staff time.",
   },
 };

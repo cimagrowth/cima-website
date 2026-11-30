@@ -259,7 +259,7 @@ export default function RevenueStep({
         Want your dollar number?
       </h2>
       <p className="mb-6 font-body text-base text-teal-deep/80 leading-relaxed">
-        Tell us what you offer and roughly what each patient is worth. Your audit will show what the leak costs in revenue, not just consults. Takes about a minute, and you can skip it.
+        Tell us what you offer and roughly what each patient is worth. Your audit will show what one more consult that starts treatment is worth to your clinic. Takes about a minute, and you can skip it.
       </p>
 
       <fieldset className="space-y-3">

@@ -3,9 +3,9 @@ import Growth from '@/views/Growth';
 import AuditMapPreview from '@/components/growth/AuditMapPreview';
 import { getGrowthosMap } from '@/lib/growthos-map';
 
-const TITLE = 'Free Leak Map: see where your clinic leaks on the GrowthOS Map | Cima';
+const TITLE = 'Free Clinic Growth Audit: see where your clinic leaks | Cima Growth';
 const DESCRIPTION =
-  'Answer a few questions about your patient journey. We place every answer on the GrowthOS Map, benchmark it against anonymized data from active GrowthOS clinic accounts, and send a report of which stages are leaking and the modules that close each one. Your report arrives in your inbox in a few minutes.';
+  'Answer a few questions about your patient journey. We place every answer on all nine stages of the GrowthOS Map and send a report of which stages are leaking, what one more patient is worth to your clinic, and the modules that close each leak. Your report arrives in your inbox in a few minutes.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
         url: '/og-growth.png',
         width: 1200,
         height: 630,
-        alt: 'Patient Leakage Audit by Cima Growth Solutions',
+        alt: 'Clinic Growth Audit by Cima Growth Solutions',
       },
     ],
     locale: 'en_US',

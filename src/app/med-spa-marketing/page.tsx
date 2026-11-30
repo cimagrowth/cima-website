@@ -4,6 +4,7 @@ import { getGrowthosMap } from '@/lib/growthos-map';
 import { specializeMap } from '@/lib/specialty-map';
 import MapStrip from '@/components/map/MapStrip';
 import { buildSolutionSchema } from '@/lib/solution-jsonld';
+import { AUDIT_CTA, AUDIT_URL } from '@/content/audit';
 
 const SLUG = 'med-spa-marketing';
 const TITLE = 'Med Spa Marketing Software for Aesthetic Clinics | Cima';
@@ -156,7 +157,7 @@ const content: SolutionLandingProps = {
     heading: 'See your med spa stay full.',
     body: 'Thirty minutes. See the software answer inquiries, recover no-shows, and rebook clients for an aesthetic clinic, not a generic demo.',
     primaryCta: { label: 'Book a Demo', href: '/demo' },
-    secondaryCta: { label: 'Get your free Leak Map', href: '/growth' },
+    secondaryCta: { label: AUDIT_CTA, href: AUDIT_URL },
   },
 };
 

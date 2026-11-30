@@ -209,8 +209,8 @@ const Audit = () => {
                 response, and your compliance exposure, in the time it takes
                 to make coffee. Plus a free copy of{" "}
                 <em>The Seven-Figure Leak</em>, our 108-page patient leakage
-                playbook. Built from 15 years inside fertility,
-                aesthetics, and wellness practices. No credit card. No sales
+                playbook. Built from 20 years in the fertility industry and work with
+                aesthetics and wellness practices. No credit card. No sales
                 call. Keep them as long as you want.
               </p>
 
@@ -464,7 +464,7 @@ const Audit = () => {
               Who&apos;s behind this
             </p>
             <h2 className="font-display font-semibold text-primary-foreground text-[1.875rem] md:text-[2.5rem] leading-tight tracking-tight mb-6">
-              15 years. One obsession: figuring out why leads
+              20 years. One obsession: figuring out why leads
               click, visit, and disappear, and what to do about it.
             </h2>
             <div className="space-y-5 text-[1.0625rem] md:text-[1.125rem] leading-relaxed text-primary-foreground/90">
@@ -502,7 +502,7 @@ const Audit = () => {
         <div className="container-tight">
           <div className="text-center mb-10">
             <h2 className="font-display font-semibold text-foreground text-[2rem] md:text-[2.5rem] leading-tight tracking-tight">
-              Questions before you sign up
+              Questions before you start
             </h2>
           </div>
 
@@ -531,7 +531,7 @@ const Audit = () => {
               {
                 id: "faq-4",
                 q: "Do the tools store or train on my data?",
-                a: "Only what you explicitly enter. We don't train on your lead responses, we don't share your compliance scan results, and you can delete your account any time. HIPAA-conscious by design.",
+                a: "Only what you explicitly enter. We don't train on your lead responses, we don't share your compliance scan results, and you can delete your account any time. The Clinic Growth Audit and its free tools are covered under the GrowthOS BAA. GrowthOS is HIPAA compliant.",
               },
               {
                 id: "faq-5",
@@ -576,7 +576,7 @@ const Audit = () => {
             <ArrowRight className="ml-1 h-5 w-5 transition-transform group-hover:translate-x-1" />
           </Button>
           <p className="mt-5 text-xs text-muted-foreground">
-            15 years. Zero credit cards asked for.
+            20 years. Zero credit cards asked for.
           </p>
         </div>
       </section>

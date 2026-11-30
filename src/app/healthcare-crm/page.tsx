@@ -3,6 +3,7 @@ import SolutionLanding, { type SolutionLandingProps } from '@/views/SolutionLand
 import { getGrowthosMap } from '@/lib/growthos-map';
 import MapStrip from '@/components/map/MapStrip';
 import { buildSolutionSchema } from '@/lib/solution-jsonld';
+import { AUDIT_CTA, AUDIT_URL } from '@/content/audit';
 
 const SLUG = 'healthcare-crm';
 const TITLE = 'Healthcare CRM Built for Patient Acquisition | Cima';
@@ -155,7 +156,7 @@ const content: SolutionLandingProps = {
     heading: 'See the healthcare CRM that does the work.',
     body: 'Thirty minutes. See the software handle sample patient inquiries in your specialty, inside the CRM, not a generic demo.',
     primaryCta: { label: 'Book a Demo', href: '/demo' },
-    secondaryCta: { label: 'Get your free Leak Map', href: '/growth' },
+    secondaryCta: { label: AUDIT_CTA, href: AUDIT_URL },
   },
 };
 
