@@ -20,7 +20,7 @@ GrowthOS is not a chatbot and not a CRM. It is the operating system a specialty 
 - Custom-trained AI that uses your clinic's tone, wording and rules
 - Multi-channel patient communication
 - Staff handoff with full conversation context
-- Works with Salesforce, HubSpot, GoHighLevel, Zoho, and other CRMs
+- Connects to Salesforce, HubSpot, GoHighLevel and Zoho, so a clinic can start on GrowthOS while still on its old CRM and move over fully when ready.
 - No per-lead fees
 
 ## Pricing
