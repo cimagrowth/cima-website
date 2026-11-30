@@ -21,7 +21,7 @@ const content: SolutionLandingProps = {
     heading: 'A CRM is a filing cabinet',
     accent: 'you still have to fill by hand.',
     paragraphs: [
-      'Salesforce, HubSpot, and the generic medical CRMs were built to store contacts. They give you fields, pipelines, and reports, then hand the actual work back to you. Without one system, inquiries and follow-ups get lost between tools. The records do not fill themselves. A healthcare CRM should do that work, not just hold the records.',
+      'Salesforce, HubSpot, and the generic medical CRMs are strong at storing contacts. They give you fields, pipelines, and reports. The follow-up that moves a patient to the next stage is work your team has to build and run.',
       'For a specialty clinic, that gap is expensive. A new patient inquiry is worth far more over a patient\'s lifetime, and the clinic that responds first usually wins. A CRM that only logs the lead after it goes cold is not acquisition software. It is a record of what you missed.',
     ],
     points: [
@@ -108,7 +108,7 @@ const content: SolutionLandingProps = {
     {
       question: 'How is GrowthOS different from Salesforce or HubSpot?',
       answer:
-        'Salesforce and HubSpot are horizontal CRMs that store contacts and leave the work to your team. GrowthOS is purpose-built for specialty clinics, with built-in AI that helps your staff reply to inquiries, follow up and rebook inside the CRM, so the records fill themselves.',
+        'Salesforce and HubSpot are broad platforms, and GrowthOS works with both. GrowthOS is purpose-built for specialty clinics, with built-in AI that helps your staff reply to inquiries, follow up and rebook, so the records fill themselves.',
     },
     {
       question: 'Is GrowthOS suitable for a small clinic?',
@@ -118,7 +118,7 @@ const content: SolutionLandingProps = {
     {
       question: 'Can GrowthOS work with the CRM we already use?',
       answer:
-        'Yes. You can run GrowthOS on top of an existing CRM through its API, migrate at your own pace, or replace your stack entirely. Most clinics find they no longer need a separate CRM once GrowthOS is live.',
+        'Yes. You can run GrowthOS on top of an existing CRM through its API, migrate at your own pace, or replace your stack entirely.',
     },
     {
       question: 'How quickly can a healthcare CRM be live?',

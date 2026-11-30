@@ -27,8 +27,6 @@ import {
   Replace,
   Layers,
   Plug,
-  X,
-  Minus,
 } from "lucide-react";
 import { AUDIT_CTA } from '@/content/audit';
 
@@ -95,89 +93,6 @@ const capabilities: Capability[] = [
     body: "Integrate with anything in your stack.",
   },
 ];
-
-type CompareValue = "yes" | "no" | "limited" | "manual" | "workarounds" | string;
-
-type CompareRow = {
-  label: string;
-  growthos: CompareValue;
-  hubspot: CompareValue;
-  ghl: CompareValue;
-};
-
-const compareRows: CompareRow[] = [
-  {
-    label: "Built specifically for healthcare clinics",
-    growthos: "yes",
-    hubspot: "no",
-    ghl: "no",
-  },
-  {
-    label: "HIPAA-grade PHI handling + BAA",
-    growthos: "yes",
-    hubspot: "Limited / add-on",
-    ghl: "Workarounds",
-  },
-  {
-    label: "A2P 10DLC + clinical consent built in",
-    growthos: "yes",
-    hubspot: "Manual",
-    ghl: "Manual",
-  },
-  {
-    label: "EHR / EMR integration",
-    growthos: "yes",
-    hubspot: "no",
-    ghl: "no",
-  },
-  {
-    label: "Clinical AI guardrails by specialty",
-    growthos: "yes",
-    hubspot: "no",
-    ghl: "no",
-  },
-  {
-    label: "Built-in AI for inquiries, follow-up and ad account management",
-    growthos: "yes",
-    hubspot: "no",
-    ghl: "no",
-  },
-  {
-    label: "Pre-built for your specialty",
-    growthos: "yes",
-    hubspot: "Weeks of setup",
-    ghl: "Weeks of setup",
-  },
-  {
-    label: "Contacts, pipelines, scoring, reporting",
-    growthos: "yes",
-    hubspot: "yes",
-    ghl: "yes",
-  },
-];
-
-const renderCell = (value: CompareValue) => {
-  if (value === "yes") {
-    return (
-      <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-accent-orange/15 text-accent-orange">
-        <Check className="w-4 h-4" aria-label="Yes" />
-      </span>
-    );
-  }
-  if (value === "no") {
-    return (
-      <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-muted text-muted-foreground/70">
-        <X className="w-4 h-4" aria-label="No" />
-      </span>
-    );
-  }
-  return (
-    <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-      <Minus className="w-3.5 h-3.5" aria-hidden="true" />
-      {value}
-    </span>
-  );
-};
 
 type Mode = {
   icon: typeof Replace;
@@ -360,93 +275,17 @@ const Product = () => {
         </div>
       </section>
 
-      {/* Comparison table */}
-      <section
-        id="comparison"
-        className="section-padding bg-tan relative overflow-hidden"
-      >
+      {/* CRM integrations */}
+      <section className="section-padding-sm bg-tan relative overflow-hidden">
         <div className="container-wide relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="text-center mb-12 md:mb-16 max-w-3xl mx-auto"
-          >
-            <p className="font-ui text-xs md:text-sm font-semibold uppercase tracking-[.16em] text-clay mb-4">
-              Stack Up
-            </p>
-            <h2 className="font-display text-[clamp(28px,4vw,48px)] font-semibold tracking-tight text-foreground leading-tight mb-6">
-              GrowthOS vs HubSpot vs GoHighLevel
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="font-display text-[clamp(24px,3vw,36px)] font-semibold tracking-tight text-foreground leading-tight mb-4">
+              Works with the CRM you already use
             </h2>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-              The basics are a tie. The healthcare depth and the built-in automation aren&rsquo;t.
+              GrowthOS connects to Salesforce, HubSpot and GoHighLevel, so you can keep your system of record while GrowthOS runs the patient journey.
             </p>
-          </motion.div>
-
-          <div className="max-w-5xl mx-auto overflow-x-auto rounded-2xl border border-border shadow-card bg-card">
-            <table className="w-full text-sm md:text-base min-w-[640px]">
-              <thead>
-                <tr className="border-b border-border bg-teal text-paper">
-                  <th
-                    scope="col"
-                    className="text-left font-semibold px-4 md:px-6 py-4 rounded-tl-2xl"
-                  >
-                    Capability
-                  </th>
-                  <th
-                    scope="col"
-                    className="text-center font-semibold px-3 md:px-6 py-4 bg-teal"
-                  >
-                    GrowthOS
-                  </th>
-                  <th
-                    scope="col"
-                    className="text-center font-semibold px-3 md:px-6 py-4"
-                  >
-                    HubSpot
-                  </th>
-                  <th
-                    scope="col"
-                    className="text-center font-semibold px-3 md:px-6 py-4 rounded-tr-2xl"
-                  >
-                    GoHighLevel
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {compareRows.map((row, i) => (
-                  <tr
-                    key={row.label}
-                    className={
-                      i < compareRows.length - 1
-                        ? "border-b border-border/60"
-                        : ""
-                    }
-                  >
-                    <td className="px-4 md:px-6 py-4 text-foreground font-medium">
-                      {row.label}
-                    </td>
-                    <td className="px-3 md:px-6 py-4 text-center bg-primary/[0.04]">
-                      {renderCell(row.growthos)}
-                    </td>
-                    <td className="px-3 md:px-6 py-4 text-center">
-                      {renderCell(row.hubspot)}
-                    </td>
-                    <td className="px-3 md:px-6 py-4 text-center">
-                      {renderCell(row.ghl)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
           </div>
-
-          <p className="mt-6 text-center text-xs md:text-sm text-muted-foreground italic">
-            Cells reflect typical out-of-the-box capability for a healthcare
-            clinic; some HubSpot and GoHighLevel items can be approximated with
-            paid add-ons, custom builds, or third-party tools.
-          </p>
         </div>
       </section>
 

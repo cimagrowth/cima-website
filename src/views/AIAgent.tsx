@@ -116,7 +116,7 @@ const faqItems = [
   {
     question: "How is this different from the chatbot that came with my CRM?",
     answer:
-      "Most CRM chatbots match keywords to canned responses. The GrowthOS AI front desk is trained on your specialty, adapts tone to patient emotion, nurtures across days/weeks, scores leads behaviorally, and hands off with full context. It's the difference between an FAQ page and an AI assistant your team configures.",
+      "A chatbot answers. The GrowthOS AI front desk is trained on your specialty, adapts tone to patient emotion, nurtures across days and weeks, scores inquiries by behavior, and hands off with full context. It is one part of a system that carries the patient through every stage.",
   },
   {
     question: "Can my staff see what the AI is saying?",

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'AI Front Desk for Healthcare Clinics: Replies in Seconds, Follows Up for Weeks',
   description: 'Your clinic\'s AI front desk. Responds in seconds, qualifies leads, books appointments 24/7, and hands off with full context.',
   keywords: [
-    'AI agent', 'clinic AI', 'patient engagement', 'GoHighLevel AI',
+    'AI agent', 'clinic AI', 'patient engagement',
     'medical spa AI', 'fertility clinic automation', 'appointment booking AI',
     'HIPAA compliant AI',
   ],
