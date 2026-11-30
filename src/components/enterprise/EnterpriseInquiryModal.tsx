@@ -164,7 +164,7 @@ const EnterpriseInquiryModal = ({ open, onOpenChange }: EnterpriseInquiryModalPr
                 ))}
               </div>
 
-              {/* Email, Phone, Org Name, Website – full width */}
+              {/* Email, Phone, Org Name, Website, full width */}
               {FORM_FIELDS.slice(2, 6).map((field) => (
                 <div key={field.key}>
                   <label htmlFor={field.key} className={labelClasses}>
@@ -205,7 +205,7 @@ const EnterpriseInquiryModal = ({ open, onOpenChange }: EnterpriseInquiryModalPr
                 ))}
               </div>
 
-              {/* Primary Interest – full width select */}
+              {/* Primary Interest, full width select */}
               {FORM_FIELDS.slice(8, 9).map((field) => (
                 <div key={field.key}>
                   <label htmlFor={field.key} className={labelClasses}>
@@ -226,7 +226,7 @@ const EnterpriseInquiryModal = ({ open, onOpenChange }: EnterpriseInquiryModalPr
                 </div>
               ))}
 
-              {/* Additional Info – textarea */}
+              {/* Additional Info, textarea */}
               {FORM_FIELDS.slice(9).map((field) => (
                 <div key={field.key}>
                   <label htmlFor={field.key} className={labelClasses}>

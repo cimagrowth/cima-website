@@ -5,8 +5,8 @@ import { getPublishedPosts } from '@/lib/blog-data';
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: 'Blog – Cima Growth Solutions',
-  description: 'Insights on AI, patient acquisition strategies, and clinic growth.',
+  title: 'Patient leakage blog for specialty clinics | Cima Growth',
+  description: 'Practical notes on answering every inquiry, following up, and keeping patients, from 20 years in fertility and 100+ clinics.',
   keywords: [
     'clinic growth strategies', 'patient engagement tips', 'fertility clinic marketing',
     'med spa growth', 'healthcare marketing blog', 'patient retention strategies',
@@ -14,8 +14,8 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: 'https://cimagrowth.com/blog' },
   openGraph: {
-    title: 'Blog – Cima Growth Solutions',
-    description: 'Insights on AI, patient acquisition strategies, and clinic growth.',
+    title: 'Patient leakage blog for specialty clinics | Cima Growth',
+    description: 'Practical notes on answering every inquiry, following up, and keeping patients, from 20 years in fertility and 100+ clinics.',
     url: 'https://cimagrowth.com/blog',
     siteName: 'Cima Growth Solutions',
     locale: 'en_US',
@@ -23,8 +23,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Blog – Cima Growth Solutions',
-    description: 'Insights on AI, patient acquisition strategies, and clinic growth.',
+    title: 'Patient leakage blog for specialty clinics | Cima Growth',
+    description: 'Practical notes on answering every inquiry, following up, and keeping patients, from 20 years in fertility and 100+ clinics.',
   },
 };
 

@@ -21,7 +21,7 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const post = await getPublishedPostBySlug(params.slug);
   if (!post) {
-    return { title: 'Post not found – Cima Growth Solutions' };
+    return { title: 'Post not found | Cima Growth Solutions' };
   }
 
   const canonical = `https://cimagrowth.com/blog/${post.slug}`;

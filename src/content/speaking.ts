@@ -24,7 +24,7 @@ export const TALKS: Talk[] = [
     vertical: "Fertility and IVF",
     formats: "Keynote or breakout, 20 to 45 minutes",
     summary:
-      "The lab got an upgrade. The front door did not. A walk through the eight stages of the fertility patient journey, the published evidence on where patients drop out at each one, and the five jobs a front-end operating system has to do: respond, remember, sequence, escalate and measure. Educational and vendor neutral.",
+      "The lab got an upgrade. The front door did not. A walk through the nine stages of the fertility patient journey, the published evidence on where patients drop out at each one, and the five jobs a front-end operating system has to do: respond, remember, sequence, escalate and measure. Educational and vendor neutral.",
     takeaways: [
       "Where your patients leave, stage by stage",
       "Eight numbers a clinic should be able to produce in five minutes",

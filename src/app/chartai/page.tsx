@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import ChartAI from '@/views/ChartAI';
 
 export const metadata: Metadata = {
-  title: 'ChartAI – Automated Medical Records Retrieval | GrowthOS by Cima Growth',
+  title: 'ChartAI | Automated Medical Records Retrieval | GrowthOS by Cima Growth',
   description: 'Prior records in hand before the first consult, without a fax machine. Your staff enters the previous providers, the patient signs on their phone, and records arrive in the patient\'s chart. Included with GrowthOS.',
   keywords: [
     'medical records retrieval', 'ChartAI', 'HIPAA records request',
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: 'https://cimagrowth.com/chartai' },
   openGraph: {
-    title: 'ChartAI – Automated Medical Records Retrieval | GrowthOS by Cima Growth',
+    title: 'ChartAI | Automated Medical Records Retrieval | GrowthOS by Cima Growth',
     description: 'Prior records in hand before the first consult, without a fax machine. Your staff enters the previous providers, the patient signs on their phone, and records arrive in the patient\'s chart.',
     url: 'https://cimagrowth.com/chartai',
     siteName: 'Cima Growth Solutions',
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     images: ['/opengraph-image'],
-    title: 'ChartAI – Automated Medical Records Retrieval | GrowthOS by Cima Growth',
+    title: 'ChartAI | Automated Medical Records Retrieval | GrowthOS by Cima Growth',
     description: 'Prior records in hand before the first consult, without a fax machine. Your staff enters the previous providers, the patient signs on their phone, and records arrive in the patient\'s chart.',
   },
 };
