@@ -95,7 +95,7 @@ const content: SolutionLandingProps = {
   },
   proofPoints: [
     'Built for specialty clinics',
-    'HIPAA-grade data handling',
+    'HIPAA compliant, BAA included',
     'Multi-channel by default',
     'Leads flowing on day one',
   ],

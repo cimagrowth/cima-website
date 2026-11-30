@@ -4,6 +4,8 @@
 
 GrowthOS helps fertility clinics, med spas, wellness centers, and regenerative medicine practices stop patient leakage through instant AI response and automated lead nurturing.
 
+GrowthOS is not a chatbot and not a CRM. It is the operating system a specialty clinic runs on. AI modernized the lab. Nobody modernized the front desk. GrowthOS closes that gap. Founder Brandon Hensinger has spent 20 years in the fertility industry.
+
 ## What GrowthOS Does
 
 - Responds instantly to patient inquiries across all channels (web, phone, text, email, WhatsApp, social media)
@@ -18,7 +20,7 @@ GrowthOS helps fertility clinics, med spas, wellness centers, and regenerative m
 - Custom-trained AI that uses your clinic's tone, wording and rules
 - Multi-channel patient communication
 - Staff handoff with full conversation context
-- Integration with Salesforce, HubSpot, Zoho, and other CRMs
+- Works with Salesforce, HubSpot, GoHighLevel, Zoho, and other CRMs
 - No per-lead fees
 
 ## Pricing

@@ -55,6 +55,7 @@ export const generateFounderSchema = () => ({
   name: "Brandon Hensinger",
   image: `${SITE_URL}/brandon-hensinger.jpg`,
   jobTitle: "Founder and CEO",
+  description: "Founder and CEO of Cima Growth Solutions. 20 years in the fertility industry.",
   worksFor: {
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,

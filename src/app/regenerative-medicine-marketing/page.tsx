@@ -57,13 +57,13 @@ const content: SolutionLandingProps = {
       },
       {
         icon: 'shield',
-        title: 'Compliant by design',
+        title: 'Guardrails you control',
         body: 'Clinical AI guardrails know what regenerative marketing must never claim, keeping every message on the right side of the line.',
       },
       {
         icon: 'megaphone',
         title: 'Ads measured against booked consults',
-        body: 'Healthcare-compliant campaigns in your own Google and Meta accounts, measured against booked consults.',
+        body: 'Campaigns in your own Google and Meta accounts, with healthcare keyword checks built in, measured against booked consults.',
       },
       {
         icon: 'calendar',
@@ -104,7 +104,7 @@ const content: SolutionLandingProps = {
   proofPoints: [
     'Instant multi-channel response',
     'Education-led nurture',
-    'Compliant by design with a BAA',
+    'HIPAA compliant, BAA included',
     'Leads flowing on day one',
   ],
   faqs: [
@@ -119,9 +119,9 @@ const content: SolutionLandingProps = {
         'It follows up over days and weeks with the right education and reassurance at each stage, building the trust a high-ticket regenerative decision requires instead of relying on a single reply.',
     },
     {
-      question: 'How does it stay compliant with regenerative marketing rules?',
+      question: 'How do the guardrails work with regenerative marketing rules?',
       answer:
-        'GrowthOS uses clinical AI guardrails that know what your treatments must never claim, keeping messaging compliant while still being helpful and persuasive.',
+        'Clinical AI guardrails keep AI replies inside the claims rules you set. Your team has final say on what is allowed.',
     },
     {
       question: 'Can it respond to inquiries automatically across channels?',
@@ -131,7 +131,7 @@ const content: SolutionLandingProps = {
     {
       question: 'Is GrowthOS HIPAA compliant?',
       answer:
-        'Yes. Patient data is encrypted and handled to clinical standard with a Business Associate Agreement (BAA), plus A2P 10DLC texting compliance and clinical AI guardrails.',
+        'Yes. GrowthOS is HIPAA compliant, and a Business Associate Agreement (BAA) is included with your account. Patient data is encrypted in transit and at rest. It also includes A2P 10DLC texting compliance and clinical AI guardrails.',
     },
     {
       question: 'Does it work with our EHR or existing CRM?',

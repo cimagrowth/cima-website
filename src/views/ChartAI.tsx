@@ -56,7 +56,7 @@ const features = [
     icon: ShieldCheck,
     title: "HIPAA Compliant",
     description:
-      "End-to-end encrypted. Signed consent PDFs. Full audit trail.",
+      "GrowthOS is HIPAA compliant. Data is encrypted in transit and at rest, and a BAA is included. Signed consent PDFs and a full audit trail.",
   },
   {
     icon: Mail,

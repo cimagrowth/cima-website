@@ -96,7 +96,7 @@ const content: SolutionLandingProps = {
   proofPoints: [
     'SMS, email, WhatsApp, LINE, chat, and voice',
     'AI front desk',
-    'HIPAA-grade data handling',
+    'HIPAA compliant, BAA included',
     'Leads flowing on day one',
   ],
   faqs: [
@@ -118,7 +118,7 @@ const content: SolutionLandingProps = {
     {
       question: 'Is the AI front desk safe for healthcare conversations?',
       answer:
-        'Yes. The AI bot is trained with specialty-specific guardrails and HIPAA-grade data handling, and your team can step into any conversation at any time through the unified inbox.',
+        'Yes. The AI bot is trained with specialty-specific guardrails, GrowthOS is HIPAA compliant with a BAA included, and your team can step into any conversation at any time through the unified inbox.',
     },
     {
       question: 'Does patient engagement help with retention?',

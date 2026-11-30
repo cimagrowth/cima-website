@@ -45,7 +45,7 @@ See response speed, conversion movement, and where patients drop off. Source att
 ## Integration Options
 
 ### Plug-In Mode
-GrowthOS sits on top of Salesforce, HubSpot, Zoho, or any CRM. The AI handles patient engagement while your team works in familiar tools.
+Works with Salesforce, HubSpot, GoHighLevel, Zoho, and other CRMs. The AI handles patient engagement while your team works in familiar tools.
 
 ### Hybrid Mode
 Pick the modules you need (AI follow-up, unified inbox, pipelines) and integrate with your existing stack via API.
@@ -105,7 +105,7 @@ Patient leakage refers to potential patients who inquire about services but neve
 GrowthOS responds within seconds to any inquiry on any connected channel.
 
 **Does GrowthOS replace my CRM?**
-It can. GrowthOS works as a standalone platform or integrates with existing CRMs like Salesforce, HubSpot, and Zoho.
+GrowthOS is not a chatbot and not a CRM. It is the operating system a specialty clinic runs on. AI modernized the lab. Nobody modernized the front desk. GrowthOS closes that gap. Founder Brandon Hensinger has spent 20 years in the fertility industry. It works with Salesforce, HubSpot, GoHighLevel, Zoho, and other CRMs.
 
 **Are there per-lead fees?**
 No. Your subscription covers unlimited leads and team members. Messaging, calling and AI usage are billed by usage at the rates in your account or agreement.

@@ -24,7 +24,7 @@ const FounderLetter = () => {
           </h2>
           <blockquote className="font-display text-[clamp(22px,2.6vw,30px)] font-normal leading-[1.35] text-teal-deep">
             <p>
-              &ldquo;I&rsquo;ve spent 15 years in fertility. AI transformed the lab, but the front end
+              &ldquo;I&rsquo;ve spent 20 years in fertility. AI transformed the lab, but the front end
               still runs on sticky notes and good intentions. When clinics get busy, patients get lost. I
               built GrowthOS to fix that.&rdquo;
             </p>

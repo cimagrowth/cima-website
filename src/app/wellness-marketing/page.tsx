@@ -63,7 +63,7 @@ const content: SolutionLandingProps = {
       {
         icon: 'megaphone',
         title: 'Ads that book appointments, measured',
-        body: 'Healthcare-compliant campaigns in your own Google and Meta accounts, measured against booked consults.',
+        body: 'Campaigns in your own Google and Meta accounts, with healthcare keyword checks built in, measured against booked consults.',
       },
       {
         icon: 'star',
@@ -131,7 +131,7 @@ const content: SolutionLandingProps = {
     {
       question: 'Is GrowthOS HIPAA compliant?',
       answer:
-        'Yes. Patient data is encrypted and handled to clinical standard with a Business Associate Agreement (BAA), plus texting compliance and clinical AI guardrails.',
+        'Yes. GrowthOS is HIPAA compliant, and a Business Associate Agreement (BAA) is included with your account. Patient data is encrypted in transit and at rest. It also includes texting compliance and clinical AI guardrails.',
     },
     {
       question: 'Does it work with our existing tools?',
