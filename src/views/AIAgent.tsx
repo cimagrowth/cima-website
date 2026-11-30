@@ -39,7 +39,7 @@ const steps = [
     icon: Plug,
     title: "Connect Your CRM",
     description:
-      "Link your HubSpot, Salesforce or GoHighLevel account. Your data stays yours.",
+      "Start while you are still on HubSpot, Salesforce or GoHighLevel, and move over fully when ready. Your data stays yours.",
   },
   {
     icon: Brain,
@@ -111,7 +111,7 @@ const faqItems = [
   {
     question: "Does this work with my CRM?",
     answer:
-      "Connects to HubSpot, Salesforce or GoHighLevel. Or use it inside GrowthOS as the full platform, no external CRM needed.",
+      "Yes. It connects to HubSpot, Salesforce or GoHighLevel, so you can start right away and move over to GrowthOS as your full platform when ready.",
   },
   {
     question: "How is this different from the chatbot that came with my CRM?",
@@ -178,7 +178,7 @@ const AIAgent = ({ figures }: { figures: AIAgentFigures }) => {
             <p className="text-body-lg text-teal-deep/80 max-w-3xl mx-auto mb-10">
               AI trained on your clinic replies on text, chat, email, WhatsApp and
               social, books consults into your calendar, and hands off to your team
-              with the full conversation, inside GrowthOS or the CRM you already use.
+              with the full conversation, inside GrowthOS or your current CRM while you move over.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button asChild variant="hero" size="lg" className="group">

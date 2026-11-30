@@ -136,7 +136,7 @@ const content: SolutionLandingProps = {
     {
       question: 'Does it work with our existing tools?',
       answer:
-        'Yes. GrowthOS integrates with common EHRs and can sit on top of Salesforce, HubSpot, or Zoho, or replace your CRM entirely.',
+        'Yes. GrowthOS integrates with common EHRs and connects to Salesforce, HubSpot, GoHighLevel and Zoho, so you can start on GrowthOS while still on your old CRM and move over fully when ready.',
     },
   ],
   related: {

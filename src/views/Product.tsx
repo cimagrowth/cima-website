@@ -114,9 +114,9 @@ const modes: Mode[] = [
   {
     icon: Plug,
     title: "Integration Mode",
-    subtitle: "Keep your CRM, add the AI",
+    subtitle: "Start on your current CRM",
     description:
-      "GrowthOS sits on top of your existing CRM via API. Pick the AI capabilities you need, from front desk to follow-up and ad management, and leave your records and reporting where they live today.",
+      "GrowthOS connects to your current CRM via API, so you can turn on the AI front desk, follow-up and ad management today and move your records over when you are ready.",
   },
   {
     icon: Replace,
@@ -280,10 +280,10 @@ const Product = () => {
         <div className="container-wide relative z-10">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="font-display text-[clamp(24px,3vw,36px)] font-semibold tracking-tight text-foreground leading-tight mb-4">
-              Works with the CRM you already use
+              Start on Salesforce, HubSpot or GoHighLevel. Move over when ready.
             </h2>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-              GrowthOS connects to Salesforce, HubSpot and GoHighLevel, so you can keep your system of record while GrowthOS runs the patient journey.
+              GrowthOS is your CRM. Start while you're still on your current one. GrowthOS connects to it and imports your contacts, deals and history, so your team can move over fully on its own timeline.
             </p>
           </div>
         </div>

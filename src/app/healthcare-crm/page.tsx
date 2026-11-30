@@ -108,7 +108,7 @@ const content: SolutionLandingProps = {
     {
       question: 'How is GrowthOS different from Salesforce or HubSpot?',
       answer:
-        'Salesforce and HubSpot are broad platforms, and GrowthOS works with both. GrowthOS is purpose-built for specialty clinics, with built-in AI that helps your staff reply to inquiries, follow up and rebook, so the records fill themselves.',
+        'Salesforce and HubSpot are broad platforms. GrowthOS connects to both, so a clinic can start while still on one and move over fully when ready. GrowthOS is purpose-built for specialty clinics, with built-in AI that helps your staff reply to inquiries, follow up and rebook, so the records fill themselves.',
     },
     {
       question: 'Is GrowthOS suitable for a small clinic?',
@@ -118,7 +118,7 @@ const content: SolutionLandingProps = {
     {
       question: 'Can GrowthOS work with the CRM we already use?',
       answer:
-        'Yes. You can run GrowthOS on top of an existing CRM through its API, migrate at your own pace, or replace your stack entirely.',
+        "Yes. Start while you're still on it. GrowthOS connects to Salesforce, HubSpot and GoHighLevel and imports your contacts, deals and history, so your team can move over fully on its own timeline.",
     },
     {
       question: 'How quickly can a healthcare CRM be live?',
