@@ -75,6 +75,8 @@ const nextConfig = {
       { source: '/clinic-growth-engine', destination: '/', permanent: true },
       // The Outreach Engine page is retired; its traffic goes to the platform page.
       { source: '/outreach', destination: '/product', permanent: true },
+      // Legacy ebook link used by older blog posts and shared links: send readers to the audit.
+      { source: '/47-frameworks', destination: '/growth?utm_source=redirect&utm_medium=legacy-link&utm_campaign=47-frameworks', permanent: true },
       // Duplicate blog posts point at the one post kept per topic.
       ...Object.entries(BLOG_REDIRECTS).map(([from, to]) => ({
         source: `/blog/${from}`,
