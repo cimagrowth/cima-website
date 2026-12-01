@@ -33,7 +33,7 @@ const SEO = ({
   noindex = false,
   children,
 }: SEOProps) => {
-  const fullTitle = title.includes("Cima Growth") ? title : `${title} – ${SITE_NAME}`;
+  const fullTitle = title.includes("Cima Growth") ? title : `${title} | ${SITE_NAME}`;
   const canonicalUrl = canonical || (typeof window !== "undefined" ? window.location.href : SITE_URL);
 
   return (

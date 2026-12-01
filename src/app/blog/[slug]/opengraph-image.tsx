@@ -18,7 +18,7 @@ const SAND = '#E2E6EB';
 // Glyph set requested from Google Fonts so dynamic titles render with the
 // brand fonts (Google returns a ttf subset, which satori/next-og can parse).
 const GLYPHS =
-  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,!?:;'\"()[]{}@#$%&*-+=/\\|<>~`^_…\u2014–’‘“”";
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,!?:;'\"()[]{}@#$%&*-+=/\\|<>~`^_…\u2014\u2013’‘“”";
 
 interface PostMeta {
   title: string;

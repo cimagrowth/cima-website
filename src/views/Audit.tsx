@@ -154,7 +154,7 @@ const Audit = () => {
 
       const json = await res.json();
       if (!res.ok) {
-        throw new Error(json.error || "Signup failed");
+        throw new Error(json.error || "That did not go through. Please try again.");
       }
 
       pushLeadEvent("seven_figure_leak_audit", attribution);
