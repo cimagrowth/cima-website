@@ -11,7 +11,7 @@ import {
   getDemoCtaCopy,
   PAGE_META,
 } from "@/lib/blog-clusters";
-import { AUDIT_CTA } from '@/content/audit';
+import { AUDIT_CTA, AUDIT_URL } from '@/content/audit';
 
 interface BlogPostProps {
   post: BlogPostType;
@@ -58,6 +58,12 @@ const BlogPost = ({ post, relatedPosts, sanitizedContent }: BlogPostProps) => {
   const hubMeta = PAGE_META[links.hub];
   const productMeta = PAGE_META[links.product];
   const demoCtaCopy = getDemoCtaCopy(post.cluster);
+  // UTMs on the audit link are picked up by captureAttribution on /growth.
+  const auditHref = `${AUDIT_URL}?${new URLSearchParams({
+    utm_source: "blog",
+    utm_medium: "post",
+    utm_campaign: post.slug,
+  }).toString()}`;
 
   const split = splitForMidCta(sanitizedContent);
   const contentBefore = split ? split[0] : sanitizedContent;
@@ -207,7 +213,7 @@ const BlogPost = ({ post, relatedPosts, sanitizedContent }: BlogPostProps) => {
             </Link>
           </motion.aside>
 
-          {/* End-of-article demo CTA */}
+          {/* End-of-article CTA: the audit first, a demo second */}
           <motion.aside
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -217,22 +223,25 @@ const BlogPost = ({ post, relatedPosts, sanitizedContent }: BlogPostProps) => {
           >
             <div className="rounded-2xl bg-teal-deep px-6 py-8 md:px-10 md:py-10 text-center">
               <h3 className="font-display font-semibold text-2xl md:text-3xl text-paper mb-3">
-                See it working on your own inquiries
+                Find out where your clinic is losing patients
               </h3>
               <p className="text-paper/80 mb-6 max-w-lg mx-auto leading-relaxed">
-                {demoCtaCopy.replace(/\.\s*book a demo$/i, ".")}
+                The free audit scans your clinic&apos;s website and shows where inquiries are likely leaking, and what that can cost.
               </p>
-              <Link href="/demo">
-                <Button variant="hero" size="lg">
-                  Book a demo
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
-              </Link>
-              <p className="mt-4">
-                <Link href="/growth" className="font-semibold text-paper underline underline-offset-2 hover:text-sand">
-                  {AUDIT_CTA}
+              <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center">
+                <Link href={auditHref}>
+                  <Button variant="hero" size="lg" className="h-auto min-h-11 w-full whitespace-normal py-3 sm:w-auto">
+                    {AUDIT_CTA}
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
                 </Link>
-              </p>
+                <Link
+                  href="/demo"
+                  className="inline-flex min-h-11 items-center justify-center rounded-btn border-[1.5px] border-paper/60 px-6 py-3 font-ui text-base font-medium text-paper transition-colors hover:bg-paper/10"
+                >
+                  Book a demo
+                </Link>
+              </div>
             </div>
           </motion.aside>
 
