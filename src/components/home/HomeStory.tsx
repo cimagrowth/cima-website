@@ -3,6 +3,7 @@ import { BTN_PRIMARY, H2, WRAP } from "@/components/map/ui";
 import { GrowthSide, JourneyCards } from "@/components/home/WhatGrowthOSDoes";
 import { HOME_COPY, type HomeCopy } from "@/content/home-specialty";
 import { SITE_STATS } from "@/lib/site-stats";
+import { AUDIT_CTA } from '@/content/audit';
 
 /** Home page story: the problem, what GrowthOS does, the growth side, and the result. */
 export default function HomeStory({
@@ -45,7 +46,7 @@ export default function HomeStory({
             </p>
           )}
           <Link href="/growth" className={`${BTN_PRIMARY} mt-2 self-start md:text-[17px]`}>
-            See your numbers in a free Leak Map
+            {AUDIT_CTA}
           </Link>
         </div>
       </section>

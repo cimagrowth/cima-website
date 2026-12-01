@@ -7,6 +7,7 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
 import cimaLogoLightImg from "@/assets/cima-logo-light.png";
 import SpecialtyPicker from "@/components/specialty/SpecialtyPicker";
+import { AUDIT_CTA_SHORT } from '@/content/audit';
 
 const cimaLogoLight = typeof cimaLogoLightImg === 'string' ? cimaLogoLightImg : cimaLogoLightImg.src;
 
@@ -182,7 +183,7 @@ const Header = () => {
               href="/growth"
               className="inline-flex h-11 items-center rounded-btn border-[1.5px] border-teal px-4 font-ui text-sm font-semibold text-teal transition-colors hover:bg-teal/5"
             >
-              Get your Leak Map
+              {AUDIT_CTA_SHORT}
             </Link>
             <Link
               href="/demo"
@@ -275,7 +276,7 @@ const Header = () => {
               onClick={() => setIsMobileMenuOpen(false)}
               className="inline-flex h-12 items-center justify-center rounded-btn border-[1.5px] border-teal font-ui text-base font-semibold text-teal"
             >
-              Get your Leak Map
+              {AUDIT_CTA_SHORT}
             </Link>
             <Link
               href="/demo"

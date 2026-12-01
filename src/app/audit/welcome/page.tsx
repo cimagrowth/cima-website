@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CheckCircle2, AlertTriangle } from 'lucide-react';
 import cimaLogoLightImg from '@/assets/cima-logo-light.png';
+import { AUDIT_CTA, AUDIT_URL } from '@/content/audit';
 
 const cimaLogo =
   typeof cimaLogoLightImg === 'string'
@@ -72,23 +73,23 @@ function getVariant(status: Status, name: string): Variant {
         icon: 'warning',
         headline: "This link doesn't look right.",
         subcopy:
-          "Your verification link may have been mistyped or from a different browser. The easiest fix: sign up again at the link below and you'll get a fresh email in seconds.",
-        cta: { label: 'Sign up again \u2192', href: '/audit' },
+          'Your verification link may have been mistyped or opened in a different browser. The easiest fix: start again at the link below.',
+        cta: { label: `${AUDIT_CTA} \u2192`, href: AUDIT_URL },
       };
     case 'expired':
       return {
         icon: 'warning',
         headline: 'This link has expired.',
         subcopy:
-          "Verification links last 24 hours. No problem: sign up again and we'll send a fresh one.",
-        cta: { label: 'Sign up again \u2192', href: '/audit' },
+          'Verification links last 24 hours. No problem: start again at the link below.',
+        cta: { label: `${AUDIT_CTA} \u2192`, href: AUDIT_URL },
       };
     case 'rate_limited':
       return {
         icon: 'warning',
         headline: 'One moment.',
         subcopy:
-          "We've seen a lot of verify attempts from this network. Give it about an hour, then try again. If you never asked to sign up, you can safely ignore the emails.",
+          "We've seen a lot of verify attempts from this network. Give it about an hour, then try again. If you never asked for this, you can safely ignore the emails.",
       };
     case 'error':
     default:
@@ -96,8 +97,8 @@ function getVariant(status: Status, name: string): Variant {
         icon: 'warning',
         headline: 'Something went wrong.',
         subcopy:
-          'We hit an issue finishing your signup. Please try signing up again. If it keeps failing, email brandon@cimagrowth.com.',
-        cta: { label: 'Sign up again \u2192', href: '/audit' },
+          'We hit an issue finishing your request. Please start again at the link below. If it keeps failing, email brandon@cimagrowth.com.',
+        cta: { label: `${AUDIT_CTA} \u2192`, href: AUDIT_URL },
       };
   }
 }

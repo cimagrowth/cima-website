@@ -3,6 +3,7 @@ import SolutionLanding, { type SolutionLandingProps } from '@/views/SolutionLand
 import { getGrowthosMap } from '@/lib/growthos-map';
 import MapStrip from '@/components/map/MapStrip';
 import { buildSolutionSchema } from '@/lib/solution-jsonld';
+import { AUDIT_CTA, AUDIT_URL } from '@/content/audit';
 
 const SLUG = 'patient-engagement-platform';
 const TITLE = 'Patient Engagement Platform for Clinics | GrowthOS';
@@ -155,7 +156,7 @@ const content: SolutionLandingProps = {
     heading: 'See engagement that books patients.',
     body: 'Thirty minutes. See the AI front desk handle real inquiries across channels in your specialty, not a generic demo.',
     primaryCta: { label: 'Book a Demo', href: '/demo' },
-    secondaryCta: { label: 'Get your free Leak Map', href: '/growth' },
+    secondaryCta: { label: AUDIT_CTA, href: AUDIT_URL },
   },
 };
 

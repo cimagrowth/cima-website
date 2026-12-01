@@ -11,6 +11,7 @@ import {
   getDemoCtaCopy,
   PAGE_META,
 } from "@/lib/blog-clusters";
+import { AUDIT_CTA } from '@/content/audit';
 
 interface BlogPostProps {
   post: BlogPostType;
@@ -229,7 +230,7 @@ const BlogPost = ({ post, relatedPosts, sanitizedContent }: BlogPostProps) => {
               </Link>
               <p className="mt-4">
                 <Link href="/growth" className="font-semibold text-paper underline underline-offset-2 hover:text-sand">
-                  Get your free Leak Map
+                  {AUDIT_CTA}
                 </Link>
               </p>
             </div>

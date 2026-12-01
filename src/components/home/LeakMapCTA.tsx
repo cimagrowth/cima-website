@@ -1,9 +1,12 @@
 "use client";
 
+// LeakMapCTA is an internal component name; visitors see "Clinic Growth Audit".
+
 import Link from "next/link";
 import { BTN_OUTLINE, BTN_PRIMARY, WRAP } from "@/components/map/ui";
 import { LEAK_CTA } from "@/content/home-specialty";
 import { useSpecialty } from "@/contexts/SpecialtyContext";
+import { AUDIT_CTA_SHORT, AUDIT_URL } from '@/content/audit';
 
 export default function LeakMapCTA() {
   const { specialty } = useSpecialty();
@@ -22,8 +25,8 @@ export default function LeakMapCTA() {
             <p className="text-lg leading-relaxed text-teal-deep/80">{copy.body}</p>
           </div>
           <div className="flex flex-col gap-3 lg:col-span-4">
-            <Link href="/growth" className={`${BTN_PRIMARY} md:text-[17px]`}>
-              Get my Leak Map
+            <Link href={AUDIT_URL} className={`${BTN_PRIMARY} md:text-[17px]`}>
+              {AUDIT_CTA_SHORT}
             </Link>
             <Link href="/demo" className={`${BTN_OUTLINE} md:text-[17px]`}>
               Book a demo

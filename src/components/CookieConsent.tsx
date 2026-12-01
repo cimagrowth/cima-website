@@ -54,6 +54,12 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
+
+// On these pages the banner steps aside while the form section is on screen,
+// so it never covers a field or the submit button. It returns when the form
+// scrolls away, and nothing optional loads until the visitor chooses.
+const FORM_SECTIONS: Record<string, string> = { '/growth': 'audit-form' };
 
 type ConsentCategories = {
   necessary: true;
@@ -165,6 +171,19 @@ export function CookieConsent() {
   const [customizing, setCustomizing] = useState(false);
   const [choices, setChoices] = useState<ConsentCategories>(NECESSARY_ONLY);
   const panelRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+  const [formInView, setFormInView] = useState(false);
+
+  useEffect(() => {
+    setFormInView(false);
+    const id = pathname ? FORM_SECTIONS[pathname] : undefined;
+    if (!open || !id || typeof IntersectionObserver === 'undefined') return;
+    const el = document.getElementById(id);
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setFormInView(entry.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, [pathname, open]);
 
   // Initial mount: decide whether to show the banner
   useEffect(() => {
@@ -239,6 +258,7 @@ export function CookieConsent() {
   }, [choices]);
 
   if (!open) return null;
+  if (formInView && !customizing) return null;
 
   return (
     <div

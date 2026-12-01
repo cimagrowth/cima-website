@@ -4,6 +4,7 @@ import { getGrowthosMap } from '@/lib/growthos-map';
 import { specializeMap } from '@/lib/specialty-map';
 import MapStrip from '@/components/map/MapStrip';
 import { buildSolutionSchema } from '@/lib/solution-jsonld';
+import { AUDIT_CTA, AUDIT_URL } from '@/content/audit';
 
 const SLUG = 'medical-practice-marketing';
 const TITLE = 'Medical Practice Software That Fills Your Calendar';
@@ -156,7 +157,7 @@ const content: SolutionLandingProps = {
     heading: 'See marketing that fills the calendar.',
     body: 'Thirty minutes. See the software answer inquiries and help staff book consults in your specialty, not a generic demo.',
     primaryCta: { label: 'Book a Demo', href: '/demo' },
-    secondaryCta: { label: 'Get your free Leak Map', href: '/growth' },
+    secondaryCta: { label: AUDIT_CTA, href: AUDIT_URL },
   },
 };
 

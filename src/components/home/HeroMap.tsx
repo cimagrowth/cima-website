@@ -4,6 +4,8 @@ import { BTN_OUTLINE, BTN_PRIMARY, WRAP } from "@/components/map/ui";
 import { HOME_COPY, type HomeCopy } from "@/content/home-specialty";
 
 export default function HeroMap({ map, copy = HOME_COPY.fertility.hero }: { map: GrowthosMap; copy?: HomeCopy["hero"] }) {
+  // Measure is the ninth stage. It lives in stage_order, not in stages.
+  const measure = map.stage_order.find((o) => o.stage_key === "measure");
   return (
     <section aria-labelledby="hero-title" className="pb-12 pt-6 md:pb-16 md:pt-8">
       <div className={`${WRAP} grid items-center gap-10 lg:grid-cols-12 lg:gap-6`}>
@@ -58,6 +60,20 @@ export default function HeroMap({ map, copy = HOME_COPY.fertility.hero }: { map:
                 <span className="text-right text-[13px] text-clay-soft">{s.leaks[0]?.name}</span>
               </li>
             ))}
+            {measure && (
+              <li className="flex items-center gap-3.5 rounded-xl bg-paper/[0.05] p-3">
+                <span
+                  aria-hidden="true"
+                  className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full border-[1.5px] border-mist/70 text-[13px] font-bold"
+                >
+                  {map.stages.length + 1}
+                </span>
+                <span className="flex-1 text-base font-semibold">
+                  <span className="sr-only">Stage {map.stages.length + 1}: </span>
+                  {measure.name}
+                </span>
+              </li>
+            )}
           </ol>
         </div>
       </div>

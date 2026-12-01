@@ -7,7 +7,7 @@ export const revalidate = 3600;
 
 const TITLE = 'The GrowthOS Map: the patient journey and where clinics leak patients';
 const DESCRIPTION =
-  'The patient journey in eight stages, from the first search to years after treatment. Where patient leakage happens at each stage, what the research says, and the GrowthOS modules that close each leak.';
+  'The patient journey in nine stages, from the first search to years after treatment. Where patient leakage happens at each stage, what the research says, and the GrowthOS modules that close each leak.';
 
 export const metadata: Metadata = {
   title: TITLE,

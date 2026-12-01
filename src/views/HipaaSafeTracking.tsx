@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import FinalCTA from "@/components/home/FinalCTA";
+import { AUDIT_CTA, AUDIT_NAME, AUDIT_URL } from '@/content/audit';
 
 type Section = {
   heading: string;
@@ -87,10 +88,10 @@ const HipaaSafeTracking = () => {
 
       <FinalCTA
         heading="See where your patients are leaking out"
-        description="Your free Leak Map shows where patients drop off, benchmarked against clinics on GrowthOS, and what it is worth to fix."
+        description={`Your free ${AUDIT_NAME} shows where patients drop off across all nine stages, and what one more patient is worth to your clinic.`}
         ctas={[
           { label: "Book a demo", href: "/demo", variant: "hero" },
-          { label: "Get your free Leak Map", href: "/growth", variant: "hero-outline" },
+          { label: AUDIT_CTA, href: AUDIT_URL, variant: "hero-outline" },
         ]}
       />
     </>

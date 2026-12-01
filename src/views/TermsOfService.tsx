@@ -114,7 +114,7 @@ const TermsOfService = () => {
           <h2>18. Contact</h2>
           <p>
             Cima Growth Solutions, LLC<br />
-            3467 Trexler Blvd, Allentown, PA 18104<br />
+            964 Spring White Drive, Breinigsville, PA 18031<br />
             <a href="mailto:support@cimagrowth.com">support@cimagrowth.com</a><br />
             <a href="tel:+14844809296">+1-484-480-9296</a>
           </p>

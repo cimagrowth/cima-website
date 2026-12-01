@@ -18,6 +18,7 @@ import BySpecialty from "@/components/specialty/BySpecialty";
 import SocialIcon from "./SocialIcon";
 import CookiePreferencesButton from "./CookiePreferencesButton";
 import RouteClosingBand from "./RouteClosingBand";
+import { AUDIT_CTA_SHORT, AUDIT_URL } from '@/content/audit';
 
 const cimaLogoDark = typeof cimaLogoDarkImg === 'string' ? cimaLogoDarkImg : cimaLogoDarkImg.src;
 
@@ -51,7 +52,7 @@ const companyLinks: FooterLink[] = [
   { label: "Blog", href: "/blog" },
   { label: "Speaking", href: "/speaking" },
   { label: "GrowthOS app for iPhone", href: IOS_APP_STORE_URL, external: true },
-  { label: "Get your Leak Map", href: "/growth" },
+  { label: AUDIT_CTA_SHORT, href: AUDIT_URL },
   { label: "Book a demo", href: "/demo" },
 ];
 
@@ -217,7 +218,7 @@ const Footer = async () => {
           {/* Bottom bar */}
           <div className="h-px bg-primary-foreground/10 mt-10 md:mt-12 mb-6 md:mb-8" />
           <p className="text-sm text-primary-foreground/70 text-center md:text-left mb-4">
-            Cima Growth Solutions, LLC · 3467 Trexler Blvd, Allentown, PA 18104 ·{" "}
+            Cima Growth Solutions, LLC · 964 Spring White Drive, Breinigsville, PA 18031 ·{" "}
             <a href="mailto:support@cimagrowth.com" className="hover:text-sand transition-colors">support@cimagrowth.com</a> ·{" "}
             <a href="tel:+14844809296" className="hover:text-sand transition-colors">+1-484-480-9296</a>
           </p>
