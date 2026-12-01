@@ -4,7 +4,7 @@
 
 GrowthOS is built on a core belief: most clinics don't have a lead problem. They have a communication and systems problem. Patient leakage happens when inquiries go unanswered, follow-ups fall through the cracks, and leads go cold before staff can respond.
 
-GrowthOS is not a chatbot and not a CRM. It is the operating system a specialty clinic runs on. AI modernized the lab. Nobody modernized the front desk. GrowthOS closes that gap. Founder Brandon Hensinger has spent 20 years in the fertility industry.
+GrowthOS is the CRM a specialty clinic runs on, with AI built into every stage. AI modernized the lab. Nobody modernized the front desk. GrowthOS closes that gap. Founder Brandon Hensinger has spent 20 years in the fertility industry.
 
 ## The Problem GrowthOS Solves
 
