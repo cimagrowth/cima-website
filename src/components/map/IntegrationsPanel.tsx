@@ -35,8 +35,8 @@ export default function IntegrationsPanel({ showCrm = true, className = "" }: { 
       </div>
       {showCrm && (
         <p className="text-[15px] leading-relaxed text-teal-deep/80">
-          Replace your CRM, migrate at your own pace, or run GrowthOS alongside it. The AI works inside
-          Salesforce, HubSpot and GoHighLevel conversations either way.
+          Start while you&apos;re still on Salesforce, HubSpot or GoHighLevel. GrowthOS connects to it and
+          imports your contacts, deals and history, so your team can move over fully when ready.
         </p>
       )}
     </div>

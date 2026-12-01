@@ -139,7 +139,7 @@ const content: SolutionLandingProps = {
     {
       question: 'Does it work with our EHR or existing CRM?',
       answer:
-        `Yes. GrowthOS integrates with ${EHR_SYSTEMS.join(', ')}. ${ANY_EHR_LINE} It can sit on top of Salesforce, HubSpot, GoHighLevel or Zoho, or replace your CRM entirely.`,
+        `Yes. GrowthOS integrates with ${EHR_SYSTEMS.join(', ')}. ${ANY_EHR_LINE} It connects to Salesforce, HubSpot, GoHighLevel and Zoho, so you can start on GrowthOS while still on your old CRM and move over fully when ready.`,
     },
   ],
   related: {

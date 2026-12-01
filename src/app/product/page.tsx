@@ -3,10 +3,9 @@ import Product from '@/views/Product';
 
 export const metadata: Metadata = {
   title: 'Platform: Everything a CRM does, with AI automation built in | GrowthOS by Cima',
-  description: 'GrowthOS has the contacts, pipelines, scoring, inbox, and reporting you\'d expect from a CRM. Plus AI automation that handles routine work inside them. Built for healthcare clinics. Compare against HubSpot and GoHighLevel.',
+  description: 'GrowthOS has the contacts, pipelines, scoring, inbox, and reporting you\'d expect from a CRM. Plus AI automation that handles routine work inside them. Built for healthcare clinics. Start while you are still on Salesforce, HubSpot or GoHighLevel, and move over fully when ready.',
   keywords: [
-    'GrowthOS platform', 'healthcare CRM alternative', 'HubSpot alternative for clinics',
-    'GoHighLevel alternative healthcare', 'AI patient engagement platform',
+    'GrowthOS platform', 'AI patient engagement platform',
     'clinic automation software', 'patient pipeline management',
     'healthcare unified inbox', 'medical practice automation',
     'patient follow-up automation', 'Salesforce healthcare integration',
@@ -15,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://cimagrowth.com/product' },
   openGraph: {
     title: 'Platform: Everything a CRM does, with AI automation built in | GrowthOS by Cima',
-    description: 'GrowthOS has the contacts, pipelines, scoring, inbox, and reporting you\'d expect. Plus AI automation that handles routine work inside them. Compare against HubSpot and GoHighLevel.',
+    description: 'GrowthOS has the contacts, pipelines, scoring, inbox, and reporting you\'d expect. Plus AI automation that handles routine work inside them. Start while you are still on Salesforce, HubSpot or GoHighLevel, and move over fully when ready.',
     url: 'https://cimagrowth.com/product',
     siteName: 'Cima Growth Solutions',
     locale: 'en_US',
