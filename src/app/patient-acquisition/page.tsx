@@ -96,7 +96,7 @@ const content: SolutionLandingProps = {
   proofPoints: [
     'Demand to retention in one platform',
     'Built for specialty clinics',
-    'HIPAA-grade data handling',
+    'HIPAA compliant, BAA included',
     'Leads flowing on day one',
   ],
   faqs: [

@@ -131,7 +131,7 @@ const faqItems = [
   {
     question: "Is this HIPAA compliant?",
     answer:
-      "Yes. Encrypted in transit and at rest. BAA available.",
+      "Yes. GrowthOS is HIPAA compliant. Data is encrypted in transit and at rest, and a BAA is included.",
   },
   {
     question: "Can I customize what the AI says?",

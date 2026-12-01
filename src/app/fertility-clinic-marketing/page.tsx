@@ -61,7 +61,7 @@ const content: SolutionLandingProps = {
       {
         icon: 'megaphone',
         title: 'Ads that bring qualified patients',
-        body: 'Healthcare-compliant campaigns in your own Google and Meta accounts, measured against booked consults.',
+        body: 'Campaigns in your own Google and Meta accounts, with healthcare keyword checks built in, measured against booked consults.',
       },
       {
         icon: 'bell',
@@ -70,7 +70,7 @@ const content: SolutionLandingProps = {
       },
       {
         icon: 'shield',
-        title: 'HIPAA-grade handling + clinical guardrails',
+        title: 'HIPAA compliant, BAA included, plus clinical guardrails',
         body: 'Patient data encrypted and handled to clinical standard with a BAA, and AI safety rules that know what a fertility conversation must never say.',
       },
       {
@@ -107,7 +107,7 @@ const content: SolutionLandingProps = {
   proofPoints: [
     'Instant multi-channel response',
     'Long-cycle nurture that keeps following up',
-    'HIPAA-grade with a BAA',
+    'HIPAA compliant, BAA included',
     'Leads flowing on day one',
   ],
   faqs: [
@@ -124,7 +124,7 @@ const content: SolutionLandingProps = {
     {
       question: 'Is GrowthOS HIPAA compliant?',
       answer:
-        'Yes. Patient data is encrypted and handled to clinical standard with a Business Associate Agreement (BAA), plus A2P 10DLC texting compliance and clinical AI guardrails built specifically for fertility.',
+        'Yes. GrowthOS is HIPAA compliant, and a Business Associate Agreement (BAA) is included with your account. Patient data is encrypted in transit and at rest. It also includes A2P 10DLC texting compliance and clinical AI guardrails built specifically for fertility.',
     },
     {
       question: 'Can it respond to inquiries automatically across channels?',

@@ -217,7 +217,7 @@ const Audit = () => {
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
                 {[
                   "Built for clinics",
-                  "HIPAA-conscious",
+                  "HIPAA compliant, BAA included",
                   "Results in under 2 minutes",
                   "No credit card",
                 ].map((label, i, arr) => (

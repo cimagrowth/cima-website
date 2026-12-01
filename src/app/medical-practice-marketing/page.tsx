@@ -97,7 +97,7 @@ const content: SolutionLandingProps = {
   proofPoints: [
     'Inbox, CRM, booking and ad management in one',
     'Built for specialty clinics',
-    'HIPAA-grade data handling',
+    'HIPAA compliant, BAA included',
     'Leads flowing on day one',
   ],
   faqs: [

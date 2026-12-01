@@ -4,6 +4,8 @@
 
 GrowthOS is built on a core belief: most clinics don't have a lead problem. They have a communication and systems problem. Patient leakage happens when inquiries go unanswered, follow-ups fall through the cracks, and leads go cold before staff can respond.
 
+GrowthOS is the CRM a specialty clinic runs on, with AI built into every stage. AI modernized the lab. Nobody modernized the front desk. GrowthOS closes that gap. Founder Brandon Hensinger has spent 20 years in the fertility industry.
+
 ## The Problem GrowthOS Solves
 
 Healthcare clinics lose potential patients every day because:
@@ -44,11 +46,11 @@ See response speed, conversion movement, and where patients drop off. Source att
 
 ## Integration Options
 
-### Plug-In Mode
-GrowthOS sits on top of Salesforce, HubSpot, Zoho, or any CRM. The AI handles patient engagement while your team works in familiar tools.
+### Start on your current CRM
+Connects to Salesforce, HubSpot, GoHighLevel and Zoho, so a clinic can start on GrowthOS while still on its old CRM and move over fully when ready. The AI handles patient engagement from day one.
 
 ### Hybrid Mode
-Pick the modules you need (AI follow-up, unified inbox, pipelines) and integrate with your existing stack via API.
+Start with the modules you need (AI follow-up, unified inbox, pipelines), connected to your current stack via API, and move over fully when ready.
 
 ### Full Platform Mode
 GrowthOS becomes your complete patient management infrastructure. No more spreadsheets, no more tool juggling.
@@ -105,7 +107,7 @@ Patient leakage refers to potential patients who inquire about services but neve
 GrowthOS responds within seconds to any inquiry on any connected channel.
 
 **Does GrowthOS replace my CRM?**
-It can. GrowthOS works as a standalone platform or integrates with existing CRMs like Salesforce, HubSpot, and Zoho.
+Yes, on your timeline. GrowthOS connects to Salesforce, HubSpot, GoHighLevel and Zoho, so a clinic can start on GrowthOS while still on its old CRM and move over fully when ready.
 
 **Are there per-lead fees?**
 No. Your subscription covers unlimited leads and team members. Messaging, calling and AI usage are billed by usage at the rates in your account or agreement.
@@ -114,4 +116,4 @@ No. Your subscription covers unlimited leads and team members. Messaging, callin
 Most clinics are live within 24-48 hours.
 
 **Can I use only certain features?**
-Yes. GrowthOS is modular. Use the AI engine with your existing CRM, or adopt specific modules like the unified inbox or pipelines.
+Yes. GrowthOS is modular. Start with the AI engine while you are still on your current CRM, or with specific modules like the unified inbox or pipelines, and move over fully when ready.

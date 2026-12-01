@@ -348,7 +348,6 @@ const enterpriseCards = [
 const hipaaTags = [
   "PHI Encryption",
   "BAA Included",
-  "Hosted on SOC 2 audited infrastructure",
   "Role-Based Access",
   "Audit Logs",
 ];
@@ -653,13 +652,11 @@ const ProductFeatures = () => {
             <Shield className="w-8 h-8 text-accent-orange" />
           </div>
           <h2 className="text-heading-lg md:text-display text-white mb-5">
-            HIPAA Compliant by Default
+            HIPAA compliant, BAA included
           </h2>
           <p className="text-body-lg text-white/80 mb-8">
-            Every feature, from the AI conversations to the CRM to the payment processing,
-            is built on a HIPAA-compliant foundation. PHI is encrypted at rest and in
-            transit. BAAs included. Your patients' data is safe, and your clinic stays
-            compliant.
+            GrowthOS is HIPAA compliant. PHI is encrypted at rest and in transit, access is
+            role-based and logged, and a BAA is included with your account.
           </p>
           <div className="flex flex-wrap gap-2 justify-center">
             {hipaaTags.map((tag) => (
