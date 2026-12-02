@@ -36,7 +36,11 @@ export default async function MapPage() {
     }),
     generateItemListSchema({
       name: 'The GrowthOS Map: stages of the patient journey',
-      items: map.stages.map((s) => ({ name: s.name, url: stageHref(s.stage_key) })),
+      items: [
+        ...map.stages.map((s) => ({ name: s.name, url: stageHref(s.stage_key) })),
+        // Measure is stage 9; it has no page of its own.
+        { name: 'Measure', url: '/map#measure' },
+      ],
     }),
   ];
   return (

@@ -8,6 +8,7 @@ import {
   FIRST_REPLY_SOURCE_SHORT,
   FORMS_CONNECT_LINE,
   firstReplyCommitment,
+  hasLiveFirstReply,
   getGrowthosMap,
   getPlatformStats,
   stageHref,
@@ -139,7 +140,9 @@ const Footer = async () => {
               <p className="text-base md:text-lg text-paper/85 max-w-xl mx-auto mb-2">
                 {firstReplyCommitment(stats)}
               </p>
-              <p className="text-xs text-paper/70 max-w-xl mx-auto mb-4">{FIRST_REPLY_SOURCE_SHORT}</p>
+              {hasLiveFirstReply(stats) && (
+                <p className="text-xs text-paper/70 max-w-xl mx-auto mb-4">{FIRST_REPLY_SOURCE_SHORT}</p>
+              )}
               <p className="text-base md:text-lg text-paper/85 max-w-xl mx-auto mb-10">{FORMS_CONNECT_LINE}</p>
               <div className="flex justify-center">
                 <Link

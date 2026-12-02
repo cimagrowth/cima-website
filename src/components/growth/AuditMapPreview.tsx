@@ -59,6 +59,17 @@ export default function AuditMapPreview({ map }: { map: GrowthosMap }) {
             </li>
           );
         })}
+        {/* Measure is stage 9. It frames the journey, so it has no leak nickname. */}
+        <li className="grid grid-cols-[auto_1fr] gap-x-3 py-3 sm:grid-cols-[auto_1fr_auto]">
+          <span aria-hidden="true" className={`mt-1.5 h-2.5 w-2.5 rounded-full ${STATUS_DOT.open}`} />
+          <div className="min-w-0">
+            <p className="text-[15px] font-semibold text-teal-deep">{map.stages.length + 1}. Measure</p>
+            <p className="text-xs text-teal-deep/75">Reports · Funnel stages and goals</p>
+          </div>
+          <span className="col-start-2 text-xs font-semibold text-teal-deep/80 sm:col-start-3 sm:text-right">
+            {STATUS_LABEL.open}
+          </span>
+        </li>
       </ol>
     </figure>
   );

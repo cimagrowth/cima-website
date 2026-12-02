@@ -259,14 +259,14 @@ const Product = () => {
                 System Of Action
               </p>
               <h2 className="font-display text-[clamp(28px,4vw,48px)] font-semibold tracking-tight text-foreground leading-tight mb-6">
-                But a CRM is{" "}
+                Most CRMs are{" "}
                 <span className="text-clay">
                   a filing cabinet you fill by hand.
                 </span>
               </h2>
               <p className="text-base md:text-lg text-foreground leading-relaxed">
-                Every CRM gives you the boxes. Then it hands you the work.
-                GrowthOS automates the routine steps, answering inquiries,
+                They give you the boxes, then hand you the work.
+                GrowthOS is the CRM that automates the routine steps, answering inquiries,
                 sending follow-up reminders and requesting reviews, so records
                 fill themselves.
               </p>

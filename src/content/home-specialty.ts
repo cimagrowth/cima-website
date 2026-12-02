@@ -1,6 +1,7 @@
 import { KEEP_COPY } from "@/content/map-copy";
 import type { Specialty } from "@/content/specialty";
 import { AUDIT_NAME } from '@/content/audit';
+import { SITE_NUMBERS } from '@/lib/site-stats';
 
 // Home page copy per specialty. Fertility holds today's strings, moved verbatim
 // from the home sections. The live Map data (stage names, leaks, features) is
@@ -72,7 +73,7 @@ const RESULT_BODY =
 const PROOF: HomeCopy["proof"] = {
   paidTreatment: false,
   reply: "Median first reply to a patient message, day or night",
-  clinics: "Clinic accounts live in 5 countries",
+  clinics: `Clinic accounts live in ${SITE_NUMBERS.countries} countries`,
   conversations: "Patient conversations handled in the last 90 days",
 };
 
@@ -287,19 +288,19 @@ export const HOME_COPY: Record<Specialty, HomeCopy> = {
 export const LEAK_CTA: Record<Specialty, { title: string; body: string }> = {
   fertility: {
     title: "Find out where your clinic is losing patients.",
-    body: `Your free ${AUDIT_NAME} shows where patients drop off across all nine stages, and what one more patient is worth to your clinic. It lands in your inbox in a few minutes.`,
+    body: `Your free ${AUDIT_NAME} shows where patients drop off across all nine stages. Add your services and prices if you want to see what one more patient is worth. It lands in your inbox in a few minutes.`,
   },
   aesthetics: {
     title: "Find out where your med spa is losing clients.",
-    body: `Your free ${AUDIT_NAME} shows where clients drop off across all nine stages, and what one more client is worth to your med spa. It lands in your inbox in a few minutes.`,
+    body: `Your free ${AUDIT_NAME} shows where clients drop off across all nine stages. Add your services and prices if you want to see what one more client is worth. It lands in your inbox in a few minutes.`,
   },
   // The fertility strings are already neutral.
   regenerative: {
     title: "Find out where your clinic is losing patients.",
-    body: `Your free ${AUDIT_NAME} shows where patients drop off across all nine stages, and what one more patient is worth to your clinic. It lands in your inbox in a few minutes.`,
+    body: `Your free ${AUDIT_NAME} shows where patients drop off across all nine stages. Add your services and prices if you want to see what one more patient is worth. It lands in your inbox in a few minutes.`,
   },
   wellness: {
     title: "Find out where your practice is losing patients.",
-    body: `Your free ${AUDIT_NAME} shows where patients drop off across all nine stages, and what one more patient is worth to your clinic. It lands in your inbox in a few minutes.`,
+    body: `Your free ${AUDIT_NAME} shows where patients drop off across all nine stages. Add your services and prices if you want to see what one more patient is worth. It lands in your inbox in a few minutes.`,
   },
 };

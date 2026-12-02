@@ -20,6 +20,7 @@ import { Button } from "@/components/ui/button";
 import { AI_AGENT_EXAMPLE } from "@/content/specialty-pages";
 import { useSpecialty } from "@/contexts/SpecialtyContext";
 import SpecialtyText from "@/components/specialty/SpecialtyText";
+import { SITE_NUMBERS } from "@/lib/site-stats";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -94,9 +95,9 @@ const features = [
   },
   {
     icon: ShieldCheck,
-    title: "HIPAA Compliant",
+    title: "HIPAA compliant, BAA included",
     description:
-      "All data encrypted. BAA available. Built for healthcare.",
+      "All data encrypted in transit and at rest. Built for healthcare.",
   },
   {
     icon: Inbox,
@@ -141,7 +142,8 @@ const faqItems = [
 ];
 
 export interface AIAgentFigures {
-  medianSeconds: number;
+  /** Live whole seconds, or null when there is no usable live value. */
+  medianSeconds: number | null;
   clinics: string;
   conversations: string;
   windowDays: number;
@@ -210,13 +212,15 @@ const AIAgent = ({ figures }: { figures: AIAgentFigures }) => {
             className="grid md:grid-cols-4 gap-8"
           >
             {[
-              {
-                stat: `${figures.medianSeconds} sec`,
-                text: "median GrowthOS first reply to a patient message",
-              },
+              figures.medianSeconds
+                ? {
+                    stat: `${figures.medianSeconds} sec`,
+                    text: "median GrowthOS first reply to a patient message",
+                  }
+                : { stat: "Seconds", text: "first reply to a patient message, day or night" },
               {
                 stat: figures.clinics,
-                text: "clinic accounts live in 5 countries",
+                text: `clinic accounts live in ${SITE_NUMBERS.countries} countries`,
               },
               {
                 stat: figures.conversations,

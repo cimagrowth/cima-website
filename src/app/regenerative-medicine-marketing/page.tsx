@@ -4,6 +4,7 @@ import {
   getGrowthosMap,
   getPlatformStats,
   firstReplyCommitment,
+  hasLiveFirstReply,
   FIRST_REPLY_SOURCE_SHORT,
   FORMS_CONNECT_LINE,
 } from '@/lib/growthos-map';
@@ -235,7 +236,8 @@ export default async function Page() {
         closing={{
           ...content.closing,
           body: firstReplyCommitment(stats),
-          note: FIRST_REPLY_SOURCE_SHORT,
+          // The source line belongs to the live figure only.
+          note: hasLiveFirstReply(stats) ? FIRST_REPLY_SOURCE_SHORT : undefined,
           more: FORMS_CONNECT_LINE,
         }}
         mapSection={mapSection}
