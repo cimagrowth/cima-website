@@ -38,7 +38,7 @@ export default function HomeStory({
           <p className="max-w-[820px] text-[17px] leading-relaxed text-paper/85 md:text-lg">
             {result.body}
             {result.showFertilityResult &&
-              " At one multi-location fertility network on GrowthOS, the average time from first contact to paid treatment fell from 120 days to 32."}
+              " Across the network, the average time from first contact to treatment sold fell from 120 days to 32."}
           </p>
           {result.showFertilityResult && (
             <p className="max-w-[820px] text-[13px] leading-normal text-paper/70">

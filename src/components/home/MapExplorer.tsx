@@ -150,6 +150,15 @@ export default function MapExplorer({
           })}
         </Tabs.Root>
 
+        {/* Measure is stage 9: it times every stage above rather than having a leak of its own. */}
+        <p className="text-base leading-relaxed text-teal-deep/80 md:text-lg">
+          <Link href="/map#measure" className="font-semibold text-teal hover:underline">
+            Stage {stages.length + 1} · Measure
+          </Link>
+          . Reports, funnel stages and goals time every stage above, so you see where {personOne}s wait
+          and where they leave.
+        </p>
+
         <p className="text-[15px] leading-relaxed text-teal-deep/75">
           Two layers sit around the journey: the Basics (domains, email, texting registration,
           integrations, team), set up and verified before anything else, and Measure (reports, funnel

@@ -17,13 +17,14 @@ import {
   SITE_ALSO_USED,
   SITE_EXTRA_FEATURES,
   SITE_FEATURE_COPY,
+  SITE_FOUNDATION_DESCRIPTIONS,
   SITE_FOUNDATION_NAMES,
   SITE_LEAK_COPY,
   SITE_PHRASES,
   SITE_STAGE_PHRASES,
   SITE_STAT_LABELS,
 } from "@/content/map-site-copy";
-import { SITE_NUMBERS, SITE_STATS } from "@/lib/site-stats";
+import { LIVE_SOURCES, SITE_NUMBERS } from "@/lib/site-stats";
 
 // ---------------------------------------------------------------------------
 // Types (only what the site reads)
@@ -102,7 +103,8 @@ export interface GrowthosMap {
 }
 
 export interface PlatformStats {
-  median_first_reply_seconds: number;
+  /** Whole seconds from the live feed, or null when there is no usable live value. */
+  median_first_reply_seconds: number | null;
   pct_first_reply_under_60s: number;
   patient_conversations: number;
   clinics_active: number;
@@ -149,9 +151,8 @@ function isUsableStats(data: unknown): data is PlatformStats {
   const s = data as PlatformStats | null;
   return (
     !!s &&
-    typeof s.median_first_reply_seconds === "number" &&
-    typeof s.pct_first_reply_under_60s === "number" &&
     typeof s.patient_conversations === "number" &&
+    Number.isFinite(s.patient_conversations) &&
     s.patient_conversations > 0
   );
 }
@@ -201,7 +202,11 @@ export function applySiteCopy(map: GrowthosMap): GrowthosMap {
   });
   const features = stages.reduce((n, s) => n + s.features.length, 0);
   const leaks = stages.reduce((n, s) => n + s.leaks.length, 0);
-  const foundation = map.foundation.map((f) => ({ ...f, name: SITE_FOUNDATION_NAMES[f.name] ?? f.name }));
+  const foundation = map.foundation.map((f) => ({
+    ...f,
+    name: SITE_FOUNDATION_NAMES[f.name] ?? f.name,
+    description: SITE_FOUNDATION_DESCRIPTIONS[f.name] ?? f.description,
+  }));
   // Measure is stage 9: it sits in stage_order, not in stages. Counting it here
   // keeps the total right even when the bundled snapshot predates nine stages.
   const stageCount = stages.length + (map.stage_order.some((o) => o.stage_key === "measure") ? 1 : 0);
@@ -217,18 +222,27 @@ export const getGrowthosMap = unstable_cache(
   { revalidate: 3600 },
 );
 
+/** A usable first-reply value in whole seconds, or null (missing, zero or not a number). */
+export function wholeSeconds(value: unknown): number | null {
+  if (typeof value !== "number" || !Number.isFinite(value)) return null;
+  const n = Math.round(value);
+  return n > 0 ? n : null;
+}
+
 export const getPlatformStats = unstable_cache(
   async (): Promise<PlatformStats> => {
     const data = await callRpc("get_public_platform_stats");
-    const live = isUsableStats(data) ? data : STATS_SNAPSHOT;
-    // Displayed figures always come from the approved values in site-stats.ts,
-    // so every page shows the same number.
+    const live = isUsableStats(data) ? data : null;
+    // Conversations and first reply are live. Clinics, countries and the
+    // window are the fixed values in site-stats.ts. The snapshot supplies the
+    // conversations fallback only: its first reply is never shown, so a stale
+    // number cannot appear.
     return {
-      ...live,
-      median_first_reply_seconds: SITE_NUMBERS.medianFirstReplySeconds,
+      ...(live ?? STATS_SNAPSHOT),
+      median_first_reply_seconds: wholeSeconds(live?.median_first_reply_seconds),
+      patient_conversations: live ? live.patient_conversations : STATS_SNAPSHOT.patient_conversations,
       clinics_active: SITE_NUMBERS.clinicsActive,
       countries: SITE_NUMBERS.countries,
-      patient_conversations: SITE_NUMBERS.patientConversations,
       window_days: SITE_NUMBERS.windowDays,
     };
   },
@@ -297,12 +311,15 @@ export function shortCitation(map: GrowthosMap, key: string): string {
   return [author, year].filter(Boolean).join(", ") + ".";
 }
 
-export function platformDisplayStat(_stats: PlatformStats): DisplayStat {
+/** The live first-reply stat, or null when there is no usable live value. */
+export function platformDisplayStat(stats: PlatformStats): DisplayStat | null {
+  const value = formatFirstReplyShort(stats);
+  if (!value) return null;
   return {
-    value: SITE_STATS.firstReply.value,
+    value,
     label: "median GrowthOS first reply to a patient message",
     sourceKey: PLATFORM_SOURCE_KEY,
-    sourceLabel: SITE_STATS.firstReply.source,
+    sourceLabel: LIVE_SOURCES.firstReply,
   };
 }
 
@@ -312,7 +329,11 @@ export function displayStatsForStage(
   stage: MapStage,
   stats: PlatformStats,
 ): DisplayStat[] {
-  if (stage.stage_key === "first_response") return [platformDisplayStat(stats)];
+  if (stage.stage_key === "first_response") {
+    // The live figure when there is one; otherwise the stage's research stats.
+    const platform = platformDisplayStat(stats);
+    if (platform) return [platform];
+  }
   return publicStatsForStage(stage)
     .filter((s) => !!map.sources[s.source_key])
     .map((s) => ({
@@ -356,8 +377,18 @@ export function statFromStage(
 
 const fmt = new Intl.NumberFormat("en-US");
 
-/** 16,915 displays as "16,900+". */
-export const formatConversations = (n: number) => `${fmt.format(Math.floor(n / 100) * 100)}+`;
+/** Rounded down to the thousand: 47,215 displays as "47,000+". */
+export const formatConversations = (n: number) => `${fmt.format(Math.floor(n / 1000) * 1000)}+`;
+
+/** "17 sec" for stat tiles, or null when there is no live value. */
+export const formatFirstReplyShort = (stats: PlatformStats) =>
+  stats.median_first_reply_seconds ? `${stats.median_first_reply_seconds} sec` : null;
+
+/** True when a live first-reply figure can be shown. */
+export const hasLiveFirstReply = (stats: PlatformStats) => !!stats.median_first_reply_seconds;
+
+/** Shown in place of the first-reply figure when there is no live value. */
+export const FIRST_REPLY_FALLBACK = "Patients get a first reply in seconds, day or night.";
 
 /** 92 displays as "90+". */
 export const formatClinics = (n: number) => `${fmt.format(Math.floor(n / 10) * 10)}+`;
@@ -373,12 +404,20 @@ export const sourceKeysForStages = (map: GrowthosMap, stages: MapStage[], stats:
     .map((d) => d.sourceKey)
     .filter((k): k is string => !!k && k !== PLATFORM_SOURCE_KEY);
 
-/** The pre-footer and closing line: the measured first-reply figure. */
+/**
+ * The pre-footer and closing line: the live first-reply figure, or the
+ * no-number wording when there is no live value.
+ */
 export const firstReplyCommitment = (stats: PlatformStats) =>
-  `Median first reply: ${stats.median_first_reply_seconds} seconds.`;
+  stats.median_first_reply_seconds
+    ? `Median first reply: ${stats.median_first_reply_seconds} seconds.`
+    : FIRST_REPLY_FALLBACK;
 
-/** Source line rendered directly under firstReplyCommitment, in caption style. */
-export const FIRST_REPLY_SOURCE_SHORT = "Live GrowthOS data, active clinic accounts, last 90 days.";
+/**
+ * Source line rendered directly under firstReplyCommitment, in caption style.
+ * Render it only when hasLiveFirstReply(stats): the fallback wording has no source.
+ */
+export const FIRST_REPLY_SOURCE_SHORT = LIVE_SOURCES.conversations;
 
 /** The closing band line after the first-reply figure and its source. */
 export const FORMS_CONNECT_LINE =

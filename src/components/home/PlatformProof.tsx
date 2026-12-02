@@ -1,21 +1,36 @@
 import { WRAP } from "@/components/map/ui";
 import { HOME_COPY, type HomeCopy } from "@/content/home-specialty";
-import { SITE_SHORT, SITE_STATS } from "@/lib/site-stats";
+import { formatConversations, formatFirstReplyShort, type PlatformStats } from "@/lib/growthos-map";
+import { LIVE_SOURCES, SITE_SHORT, SITE_STATS } from "@/lib/site-stats";
 
-/** The home stat bar. Values come from lib/site-stats.ts; the sources sit directly under it. */
-export default function PlatformProof({ copy = HOME_COPY.fertility.proof }: { copy?: HomeCopy["proof"] }) {
+/**
+ * The home stat bar. Clinics and the 120 to 32 figure are fixed values from
+ * lib/site-stats.ts; conversations and first reply are live from
+ * getPlatformStats(). The sources sit directly under it.
+ */
+export default function PlatformProof({
+  stats,
+  copy = HOME_COPY.fertility.proof,
+}: {
+  stats: PlatformStats;
+  copy?: HomeCopy["proof"];
+}) {
+  const firstReply = formatFirstReplyShort(stats);
   const figures = [
     ...(copy.paidTreatment
       ? [
           {
             value: SITE_STATS.daysToPaidTreatment.value,
-            label: "Average time from first contact to paid treatment, at a multi-location fertility network on GrowthOS",
+            label: "Average time from first contact to treatment sold, across the network",
           },
         ]
       : []),
-    { value: SITE_STATS.firstReply.value, label: copy.reply },
+    // With no live value the number is dropped: "Seconds", never a stale figure.
+    firstReply
+      ? { value: firstReply, label: copy.reply }
+      : { value: "Seconds", label: copy.reply.replace(/^Median first reply/, "First reply") },
     { value: SITE_SHORT.clinics, label: copy.clinics },
-    { value: SITE_SHORT.conversations, label: copy.conversations },
+    { value: formatConversations(stats.patient_conversations), label: copy.conversations },
   ];
   return (
     <section id="platform" aria-label="GrowthOS platform figures" className={WRAP}>
@@ -32,10 +47,10 @@ export default function PlatformProof({ copy = HOME_COPY.fertility.proof }: { co
         ))}
       </dl>
       <p className="mt-3 text-xs text-teal-deep/75">
-        Live GrowthOS figures, active clinic accounts only, last 90 days. First reply measured on text,
-        WhatsApp, web chat and social messages.
+        {LIVE_SOURCES.conversations}
+        {firstReply && " First reply measured on text, WhatsApp, web chat and social messages."}
         {copy.paidTreatment &&
-          " Paid-treatment figure: average days from first contact to treatment sold, one multi-location fertility network."}
+          " Across the network, average days from first contact to treatment sold. The source clinic is not named."}
       </p>
     </section>
   );

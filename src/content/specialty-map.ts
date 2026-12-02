@@ -227,14 +227,14 @@ export const STAGE_OVERRIDES: Record<OtherSpecialty, Partial<Record<StageKey, St
 export const FOUNDATION_OVERRIDES: Record<OtherSpecialty, Record<string, FeatureOverride>> = {
   aesthetics: {
     "EHR and CRM integrations": {
-      description: "Your EHR and booking system kept in sync, and Salesforce connected so you can start on GrowthOS and move over fully when ready.",
+      description: "Your EHR and booking system stay in sync. Salesforce, HubSpot and GoHighLevel connect so you can start on GrowthOS without ripping anything out, then move over fully.",
     },
   },
   regenerative: {
-    "EHR and CRM integrations": { description: "Your EHR kept in sync, and Salesforce connected so you can start on GrowthOS and move over fully when ready." },
+    "EHR and CRM integrations": { description: "Your EHR stays in sync. Salesforce, HubSpot and GoHighLevel connect so you can start on GrowthOS without ripping anything out, then move over fully." },
   },
   wellness: {
-    "EHR and CRM integrations": { description: "Your EHR kept in sync, and Salesforce connected so you can start on GrowthOS and move over fully when ready." },
+    "EHR and CRM integrations": { description: "Your EHR stays in sync. Salesforce, HubSpot and GoHighLevel connect so you can start on GrowthOS without ripping anything out, then move over fully." },
   },
 };
 

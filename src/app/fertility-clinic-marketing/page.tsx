@@ -4,6 +4,7 @@ import {
   getGrowthosMap,
   getPlatformStats,
   firstReplyCommitment,
+  hasLiveFirstReply,
   FIRST_REPLY_SOURCE_SHORT,
   FORMS_CONNECT_LINE,
 } from '@/lib/growthos-map';
@@ -14,6 +15,7 @@ import { WRAP } from '@/components/map/ui';
 import { ANY_EHR_LINE, EHR_SYSTEMS } from '@/content/integrations';
 import { buildSolutionSchema } from '@/lib/solution-jsonld';
 import { AUDIT_CTA, AUDIT_URL } from '@/content/audit';
+import { SITE_STATS } from '@/lib/site-stats';
 
 const SLUG = 'fertility-clinic-marketing';
 const TITLE = 'Fertility Clinic Marketing Software for IVF Practices | Cima';
@@ -230,11 +232,11 @@ export default async function Page() {
       <MapExplorer stages={explorerStages} defaultStage="after_cycle" />
       <div className={`${WRAP} pb-10`}>
         <p className="max-w-3xl text-lg leading-relaxed text-teal-deep">
-          At one multi-location fertility network on GrowthOS, the average time from first contact to paid
-          treatment fell from 120 days to 32.
+          Across the network, the average time from first contact to treatment sold fell from 120 days
+          to 32.
         </p>
         <p className="mt-1 max-w-3xl text-[13px] text-teal-deep/75">
-          Average days from first contact to treatment sold, one multi-location fertility network.
+          {SITE_STATS.daysToPaidTreatment.source}
         </p>
       </div>
       <div className={`${WRAP} pb-16`}>
@@ -260,7 +262,8 @@ export default async function Page() {
         closing={{
           ...content.closing,
           body: firstReplyCommitment(stats),
-          note: FIRST_REPLY_SOURCE_SHORT,
+          // The source line belongs to the live figure only.
+          note: hasLiveFirstReply(stats) ? FIRST_REPLY_SOURCE_SHORT : undefined,
           more: FORMS_CONNECT_LINE,
         }}
         mapSection={mapSection}

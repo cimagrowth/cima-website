@@ -1,6 +1,17 @@
-// The approved public stats, each with the source line rendered directly under
-// it. Every page and component reads display values from here, so a figure
-// never differs between pages or drifts with the live feed.
+// The public stats, each with the source line rendered directly under it.
+// Every page and component reads display values from here (fixed values) or
+// from getPlatformStats() in lib/growthos-map.ts (live values), so a figure
+// never differs between pages.
+//
+// Fixed, approved values: clinics (100+), countries (8) and the 120 to 32 day
+// figure. They never come from the live feed.
+//
+// Live values: patient conversations and median first reply, read from
+// get_public_platform_stats() and cached 24 hours. Conversations round down to
+// the thousand and fall back to "47,000+" when the RPC fails. First reply shows
+// whole seconds and, with no usable live value, drops the number for
+// "Patients get a first reply in seconds, day or night." It never falls back
+// to a hard-coded number.
 
 export interface SiteStat {
   /** Exact display value. */
@@ -9,25 +20,40 @@ export interface SiteStat {
   source: string;
 }
 
+/** Fixed numbers behind the platform figures. Clinics and countries never read from the live feed. */
+export const SITE_NUMBERS = {
+  clinicsActive: 100,
+  countries: 8,
+  windowDays: 90,
+} as const;
+
+/** The countries GrowthOS is live in, in display order. */
+export const COUNTRY_LIST = "the US, Mexico, Argentina, Greece, Malaysia, the UK, Spain and Taiwan";
+
+/** Short values for stat bars ("100+"). Conversations are live: see formatConversations. */
+export const SITE_SHORT = {
+  clinics: "100+",
+} as const;
+
+/** Source lines for the two live figures. */
+export const LIVE_SOURCES = {
+  firstReply:
+    "Live GrowthOS data, active clinic accounts, last 90 days. Measured on text, WhatsApp, web chat and social messages.",
+  conversations: "Live GrowthOS data, active clinic accounts, last 90 days.",
+} as const;
+
 export const SITE_STATS = {
-  firstReply: {
-    value: "9 sec",
-    source:
-      "Live GrowthOS data, active clinic accounts, last 90 days. Measured on text, WhatsApp, web chat and social messages.",
-  },
-  /** Fertility pages only. Always "average", "paid treatment", "a multi-location fertility network". */
+  /**
+   * Fertility pages only. An average across the network; the source clinic
+   * is never named or described.
+   */
   daysToPaidTreatment: {
     value: "120 to 32 days",
-    source:
-      "Average days from first contact to treatment sold (payment received), one multi-location fertility network using GrowthOS.",
+    source: "Across the network, average days from first contact to treatment sold.",
   },
   clinicsLive: {
-    value: "100+ in 5 countries",
-    source: "Live GrowthOS data, active clinic accounts.",
-  },
-  conversations: {
-    value: "36,200+ in the last 90 days",
-    source: "Live GrowthOS data, active clinic accounts, last 90 days.",
+    value: `100+ in ${SITE_NUMBERS.countries} countries`,
+    source: `Live in 100+ clinics, in ${COUNTRY_LIST}.`,
   },
   missedAppointments: {
     value: "34% relative drop with reminders",
@@ -54,18 +80,3 @@ export const SITE_STATS = {
     source: "Lyerly et al., Human Reproduction, 2011.",
   },
 } as const satisfies Record<string, SiteStat>;
-
-/** Numbers behind the platform figures, for places that format them. */
-export const SITE_NUMBERS = {
-  medianFirstReplySeconds: 9,
-  clinicsActive: 100,
-  countries: 5,
-  patientConversations: 36200,
-  windowDays: 90,
-} as const;
-
-/** Short values for stat bars ("100+", "36,200+"). */
-export const SITE_SHORT = {
-  clinics: "100+",
-  conversations: "36,200+",
-} as const;

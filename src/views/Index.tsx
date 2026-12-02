@@ -31,7 +31,7 @@ function HomeBody({
   return (
     <>
       <HeroMap map={map} copy={copy.hero} />
-      <PlatformProof copy={copy.proof} />
+      <PlatformProof stats={stats} copy={copy.proof} />
       <HomeStory copy={copy.story} person={PERSON[specialty].one} people={PERSON[specialty].many} />
       <SetupAndIntegrations />
       <BuiltForHealthcare copy={copy.healthcare} />

@@ -176,6 +176,12 @@ export const SITE_FOUNDATION_NAMES: Record<string, string> = {
   "Agents under control": "Your team stays in control",
 };
 
+/** Foundation item descriptions, by RPC name. CRMs are the way in, never somewhere a clinic stays. */
+export const SITE_FOUNDATION_DESCRIPTIONS: Record<string, string> = {
+  "EHR and CRM integrations":
+    "Fertility EHRs stay in sync. Salesforce, HubSpot and GoHighLevel connect so you can start on GrowthOS without ripping anything out, then move over fully.",
+};
+
 /** Phrase rewrites applied to every stage's text (leaks, ideal, metrics, nostat, feature descriptions). */
 export const SITE_PHRASES: [string, string][] = [
   ["follow up starts", "follow-up starts"],

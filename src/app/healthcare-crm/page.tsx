@@ -18,7 +18,7 @@ const content: SolutionLandingProps = {
     'Your CRM stores patients. It does not acquire them. GrowthOS automates every reply, follow-up and rebooking, so no patient falls through the cracks when you get busy.',
   problem: {
     eyebrow: 'The problem',
-    heading: 'A CRM is a filing cabinet',
+    heading: 'Most CRMs are a filing cabinet',
     accent: 'you still have to fill by hand.',
     paragraphs: [
       'Salesforce, HubSpot, and the generic medical CRMs are strong at storing contacts. They give you fields, pipelines, and reports. The follow-up that moves a patient to the next stage is work your team has to build and run.',

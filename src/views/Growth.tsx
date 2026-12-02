@@ -481,7 +481,7 @@ export default function Growth({ mapPreview }: { mapPreview?: ReactNode } = {}) 
               Find where patients fall through the cracks at your clinic.
             </h1>
             <p className="font-body text-base md:text-xl text-teal-deep/80 mb-10 max-w-3xl mx-auto leading-relaxed">
-              Answer a few questions about your patient journey. In a few minutes you'll get a free report showing which stages lose patients, what that costs, how much opportunity is in your local market, and what to fix first.
+              Answer a few questions about your patient journey. In a few minutes you'll get a free report showing which stages lose patients, how much opportunity is in your local market, and what to fix first. Add your services and prices if you want the report to show what one more patient is worth.
             </p>
             <div className="flex flex-col items-center gap-4">
               <Button
