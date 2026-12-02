@@ -229,26 +229,55 @@ export function wholeSeconds(value: unknown): number | null {
   return n > 0 ? n : null;
 }
 
-export const getPlatformStats = unstable_cache(
+/**
+ * The live stats, cached 24 hours. A failed or unusable read THROWS, and
+ * unstable_cache never stores a thrown result, so one bad call (a build firing
+ * many requests at once can hit the anon statement timeout) cannot pin the
+ * fallback in the data cache for a day: the next request simply tries again.
+ */
+const getLiveStats = unstable_cache(
   async (): Promise<PlatformStats> => {
-    const data = await callRpc("get_public_platform_stats");
-    const live = isUsableStats(data) ? data : null;
-    // Conversations and first reply are live. Clinics, countries and the
-    // window are the fixed values in site-stats.ts. The snapshot supplies the
-    // conversations fallback only: its first reply is never shown, so a stale
-    // number cannot appear.
-    return {
-      ...(live ?? STATS_SNAPSHOT),
-      median_first_reply_seconds: wholeSeconds(live?.median_first_reply_seconds),
-      patient_conversations: live ? live.patient_conversations : STATS_SNAPSHOT.patient_conversations,
-      clinics_active: SITE_NUMBERS.clinicsActive,
-      countries: SITE_NUMBERS.countries,
-      window_days: SITE_NUMBERS.windowDays,
-    };
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const data = await callRpc("get_public_platform_stats");
+      if (isUsableStats(data)) return data;
+      if (attempt === 0) await new Promise((r) => setTimeout(r, 750));
+    }
+    throw new Error("get_public_platform_stats unavailable");
   },
-  ["platform-stats"],
+  ["platform-stats-live"],
   { revalidate: 86400 },
 );
+
+// One read in flight per server process, so a build rendering many pages at
+// once sends one request instead of dozens.
+let liveStatsInFlight: Promise<PlatformStats | null> | null = null;
+
+function readLiveStats(): Promise<PlatformStats | null> {
+  if (!liveStatsInFlight) {
+    liveStatsInFlight = getLiveStats()
+      .catch(() => null)
+      .finally(() => {
+        liveStatsInFlight = null;
+      });
+  }
+  return liveStatsInFlight;
+}
+
+export async function getPlatformStats(): Promise<PlatformStats> {
+  const live = await readLiveStats();
+  // Conversations and first reply are live. Clinics, countries and the
+  // window are the fixed values in site-stats.ts. The snapshot supplies the
+  // conversations fallback only: its first reply is never shown, so a stale
+  // number cannot appear.
+  return {
+    ...(live ?? STATS_SNAPSHOT),
+    median_first_reply_seconds: wholeSeconds(live?.median_first_reply_seconds),
+    patient_conversations: live ? live.patient_conversations : STATS_SNAPSHOT.patient_conversations,
+    clinics_active: SITE_NUMBERS.clinicsActive,
+    countries: SITE_NUMBERS.countries,
+    window_days: SITE_NUMBERS.windowDays,
+  };
+}
 
 // ---------------------------------------------------------------------------
 // Stage slugs
