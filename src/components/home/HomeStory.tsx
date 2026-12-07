@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { BTN_PRIMARY, H2, WRAP } from "@/components/map/ui";
 import { GrowthSide, JourneyCards } from "@/components/home/WhatGrowthOSDoes";
+import StageEngine from "@/components/home/StageEngine";
+import OneRecord from "@/components/home/OneRecord";
 import { HOME_COPY, type HomeCopy } from "@/content/home-specialty";
 import { SITE_STATS } from "@/lib/site-stats";
 import { AUDIT_CTA } from '@/content/audit';
@@ -27,7 +29,9 @@ export default function HomeStory({
         </div>
       </section>
 
+      <StageEngine person={person} people={people} />
       <JourneyCards does={does} />
+      <OneRecord person={person} />
       <GrowthSide person={person} people={people} />
 
       <section aria-labelledby="result-title" className="mt-10 bg-teal-deep py-20 text-paper md:mt-20 md:py-28">
