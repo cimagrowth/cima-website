@@ -28,6 +28,7 @@ type FooterLink = { label: ReactNode; href: string; external?: boolean };
 const platformLinks: FooterLink[] = [
   { label: "Platform overview", href: "/product" },
   { label: "Features", href: "/product#features" },
+  { label: "Automation", href: "/automation" },
   { label: "AI front desk", href: "/ai-agent" },
   { label: "Ads Manager", href: "/ads" },
   { label: "ChartAI", href: "/chartai" },

@@ -16,24 +16,65 @@ type NavChild = {
   label: string;
 };
 
+type NavGroup = {
+  heading: string;
+  items: NavChild[];
+};
+
 type NavLink = {
   href?: string;
   label: string;
   children?: NavChild[];
+  /** Grouped dropdown: headings with their own links, shown in two columns on desktop. */
+  groups?: NavGroup[];
 };
 
+// The Platform menu is grouped by what a clinic is trying to do. Items without
+// their own page yet link to the Map stage that covers them.
 const navLinks: NavLink[] = [
   { href: "/map", label: "The Map" },
-  { href: "/product", label: "Platform" },
   {
-    label: "Solutions",
-    children: [
-      { href: "/ai-agent", label: "AI front desk" },
-      { href: "/ads", label: "Ads Manager" },
-      { href: "/chartai", label: "ChartAI" },
-      { href: "/consent", label: "Consent and education" },
-      { href: "/keep", label: "Keep" },
-      { href: "/training", label: "Training" },
+    label: "Platform",
+    groups: [
+      {
+        heading: "Stop the leak",
+        items: [
+          { href: "/automation", label: "Automation" },
+          { href: "/ai-agent", label: "AI front desk" },
+          { href: "/map/first-response", label: "Phone and Voice AI" },
+        ],
+      },
+      {
+        heading: "Bring them in",
+        items: [
+          { href: "/ads", label: "Campaigns and Ads" },
+          { href: "/map/get-found", label: "Referral Partners" },
+          { href: "/map/advocate-and-return", label: "Reviews" },
+        ],
+      },
+      {
+        heading: "Get them ready",
+        items: [
+          { href: "/consent", label: "Consent and education" },
+          { href: "/map/consult-to-commitment", label: "Insurance and Payments" },
+          { href: "/chartai", label: "Records retrieval" },
+        ],
+      },
+      {
+        heading: "Keep them",
+        items: [
+          { href: "/map/in-treatment", label: "Cycle Coordinator" },
+          { href: "/keep", label: "Keep" },
+        ],
+      },
+      {
+        heading: "Run the clinic",
+        items: [
+          { href: "/map/book-and-show-up", label: "Virtual Visits" },
+          { href: "/training", label: "Training" },
+          { href: "/product", label: "Everything in GrowthOS" },
+        ],
+      },
     ],
   },
   {
@@ -46,8 +87,20 @@ const navLinks: NavLink[] = [
       { href: "/medical-practice-marketing", label: "Medical practice" },
     ],
   },
-  { href: "/blog", label: "Blog" },
+  {
+    label: "Resources",
+    children: [
+      { href: "/blog", label: "Blog" },
+      { href: "/map#sources", label: "Research" },
+      { href: "/speaking", label: "Speaking" },
+      { href: "/growth", label: "Clinic Growth Audit" },
+    ],
+  },
 ];
+
+/** Every link under a dropdown, grouped or flat. */
+const linksUnder = (link: NavLink): NavChild[] =>
+  link.groups ? link.groups.flatMap((g) => g.items) : link.children ?? [];
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -75,7 +128,7 @@ const Header = () => {
     !!path && (pathname === path || (path !== "/" && pathname.startsWith(`${path}/`)));
 
   const isGroupActive = (link: NavLink) =>
-    !!link.children?.some((child) => isActive(child.href));
+    linksUnder(link).some((child) => isActive(child.href));
 
   return (
     <header
@@ -110,7 +163,7 @@ const Header = () => {
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-7">
             {navLinks.map((link) =>
-              link.children ? (
+              link.children || link.groups ? (
                 <div
                   key={link.label}
                   className="relative"
@@ -139,21 +192,42 @@ const Header = () => {
                   </button>
                   {openDropdown === link.label && (
                     <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3">
-                      <div className="min-w-[200px] rounded-xl2 border border-sand bg-cream/95 backdrop-blur-md shadow-card p-2">
-                        {link.children.map((child) => (
-                          <Link
-                            key={child.href}
-                            href={child.href}
-                            className={`block px-3 py-2 rounded-lg font-ui text-sm font-medium transition-colors ${
-                              isActive(child.href)
-                                ? "text-teal-deep bg-sand/50"
-                                : "text-teal-deep/80 hover:text-teal-deep hover:bg-sand/40"
-                            }`}
-                          >
-                            {child.label}
-                          </Link>
-                        ))}
-                      </div>
+                      {link.groups ? (
+                        <div className="grid w-[520px] grid-cols-2 gap-x-4 gap-y-3 rounded-xl2 border border-sand bg-cream/95 backdrop-blur-md shadow-card p-4">
+                          {link.groups.map((group) => (
+                            <div key={group.heading}>
+                              <p className="px-3 pb-1 font-ui text-xs font-bold uppercase tracking-[0.08em] text-teal">
+                                {group.heading}
+                              </p>
+                              {group.items.map((child) => (
+                                <Link
+                                  key={child.label}
+                                  href={child.href}
+                                  className="block px-3 py-1.5 rounded-lg font-ui text-sm font-medium text-teal-deep/80 transition-colors hover:text-teal-deep hover:bg-sand/40"
+                                >
+                                  {child.label}
+                                </Link>
+                              ))}
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="min-w-[200px] rounded-xl2 border border-sand bg-cream/95 backdrop-blur-md shadow-card p-2">
+                          {linksUnder(link).map((child) => (
+                            <Link
+                              key={child.label}
+                              href={child.href}
+                              className={`block px-3 py-2 rounded-lg font-ui text-sm font-medium transition-colors ${
+                                isActive(child.href)
+                                  ? "text-teal-deep bg-sand/50"
+                                  : "text-teal-deep/80 hover:text-teal-deep hover:bg-sand/40"
+                              }`}
+                            >
+                              {child.label}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
@@ -213,7 +287,7 @@ const Header = () => {
         <nav className="bg-cream border-b border-sand px-4 py-4 flex flex-col gap-1">
           <SpecialtyPicker variant="pills" wrap className="px-3 pb-3" />
           {navLinks.map((link) =>
-            link.children ? (
+            link.children || link.groups ? (
               <div key={link.label}>
                 <button
                   type="button"
@@ -238,19 +312,24 @@ const Header = () => {
                 </button>
                 {expandedMobile === link.label && (
                   <div className="ml-3 mt-1 flex flex-col gap-1 border-l border-sand pl-3">
-                    {link.children.map((child) => (
-                      <Link
-                        key={child.href}
-                        href={child.href}
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        className={`font-ui text-base font-medium py-2.5 px-3 rounded-lg transition-colors ${
-                          isActive(child.href)
-                            ? "text-teal-deep bg-sand/50"
-                            : "text-teal-deep hover:bg-sand/30"
-                        }`}
-                      >
-                        {child.label}
-                      </Link>
+                    {(link.groups ?? [{ heading: "", items: linksUnder(link) }]).map((group) => (
+                      <div key={group.heading || link.label} className="flex flex-col gap-1">
+                        {group.heading && (
+                          <p className="px-3 pt-2 font-ui text-xs font-bold uppercase tracking-[0.08em] text-teal">
+                            {group.heading}
+                          </p>
+                        )}
+                        {group.items.map((child) => (
+                          <Link
+                            key={child.label}
+                            href={child.href}
+                            onClick={() => setIsMobileMenuOpen(false)}
+                            className="font-ui text-base font-medium py-2.5 px-3 rounded-lg transition-colors text-teal-deep hover:bg-sand/30"
+                          >
+                            {child.label}
+                          </Link>
+                        ))}
+                      </div>
                     ))}
                   </div>
                 )}
