@@ -1,9 +1,9 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2, ArrowRight } from "lucide-react";
+import { Loader2, ArrowRight, Mail } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -31,6 +31,7 @@ import {
 } from "@/components/ui/form";
 import { FORM_SPECIALTY_VALUES, PLACEHOLDERS } from "@/content/specialty-pages";
 import { useSpecialty } from "@/contexts/SpecialtyContext";
+import { signupOutcome, type SignupOutcome } from "@/lib/signup-checkout";
 
 const SUPABASE_URL = "https://momssbzlofjodqodvvvk.supabase.co";
 
@@ -84,6 +85,8 @@ const AdsIntakeModal = ({ open, onClose, selectedPlan }: AdsIntakeModalProps) =>
     },
   });
 
+  const [contactCima, setContactCima] = useState<Extract<SignupOutcome, { kind: "contact_cima" }> | null>(null);
+
   const { specialty, ready, chosen } = useSpecialty();
   // Start on the visitor's chosen specialty while the field is still empty.
   useEffect(() => {
@@ -125,8 +128,12 @@ const AdsIntakeModal = ({ open, onClose, selectedPlan }: AdsIntakeModalProps) =>
         throw new Error(data.error || "Something went wrong. Please try again.");
       }
 
-      if (data.checkout_url) {
-        window.location.href = data.checkout_url;
+      // Never follow a Whop or null checkout_url (see src/lib/signup-checkout.ts).
+      const outcome = signupOutcome(data, planLabels[selectedPlan]);
+      if (outcome.kind === "redirect") {
+        window.location.href = outcome.url;
+      } else {
+        setContactCima(outcome);
       }
     } catch (error) {
       form.setError("root", {
@@ -136,188 +143,215 @@ const AdsIntakeModal = ({ open, onClose, selectedPlan }: AdsIntakeModalProps) =>
   };
 
   return (
-    <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
+    <Dialog
+      open={open}
+      onOpenChange={(v) => {
+        if (!v) {
+          setContactCima(null);
+          onClose();
+        }
+      }}
+    >
       <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle className="text-xl">Complete Your Sign Up</DialogTitle>
-          <DialogDescription>
-            Fill in your details below to continue to payment for the{" "}
-            {planLabels[selectedPlan]} plan.
-          </DialogDescription>
-        </DialogHeader>
-
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4 mt-2">
-            {apiError && (
-              <div className="bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-xl px-4 py-3 text-sm">
-                {apiError}
-              </div>
-            )}
-
-            <FormField
-              control={form.control}
-              name="fullName"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Full Name *</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Dr. Jane Smith" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Email *</FormLabel>
-                  <FormControl>
-                    <Input type="email" placeholder="jane@yourclinic.com" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="phone"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Phone *</FormLabel>
-                  <FormControl>
-                    <Input type="tel" placeholder="(555) 123-4567" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="practiceName"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Practice Name *</FormLabel>
-                  <FormControl>
-                    <Input placeholder={PLACEHOLDERS[specialty].checkout} {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="address"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Practice Address</FormLabel>
-                  <FormControl>
-                    <Input placeholder="123 Main St, City, State ZIP" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="specialty"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Specialty</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select your specialty" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      {SPECIALTY_OPTIONS.map((option) => (
-                        <SelectItem key={option} value={option}>
-                          {option}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="acceptTerms"
-              render={({ field }) => (
-                <FormItem className="flex flex-row items-start space-x-3 space-y-0 pt-2">
-                  <FormControl>
-                    <Checkbox
-                      checked={field.value === true}
-                      onCheckedChange={(checked) =>
-                        field.onChange(checked === true ? true : undefined)
-                      }
-                      className="border-primary data-[state=checked]:bg-accent-orange data-[state=checked]:border-accent-orange"
-                    />
-                  </FormControl>
-                  <div className="space-y-1 leading-none">
-                    <FormLabel className="text-sm font-normal text-muted-foreground">
-                      I agree to the{" "}
-                      <Link
-                        href="/terms"
-                        target="_blank"
-                        className="underline text-foreground hover:text-accent-orange"
-                      >
-                        Terms of Service
-                      </Link>
-                      ,{" "}
-                      <Link
-                        href="/privacy"
-                        target="_blank"
-                        className="underline text-foreground hover:text-accent-orange"
-                      >
-                        Privacy Policy
-                      </Link>
-                      , and{" "}
-                      <Link
-                        href="/refund-policy"
-                        target="_blank"
-                        className="underline text-foreground hover:text-accent-orange"
-                      >
-                        Refund Policy
-                      </Link>
-                      .
-                    </FormLabel>
-                    <FormMessage />
-                  </div>
-                </FormItem>
-              )}
-            />
-
-            <Button
-              type="submit"
-              variant="hero"
-              size="lg"
-              className="w-full mt-4 group"
-              disabled={isLoading}
-            >
-              {isLoading ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin mr-2" />
-                  Setting up your account...
-                </>
-              ) : (
-                <>
-                  Continue to Payment
-                  <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </>
-              )}
+        {contactCima ? (
+          <>
+            <DialogHeader>
+              <DialogTitle className="text-xl">{contactCima.title}</DialogTitle>
+              <DialogDescription>
+                Thanks, we have your details for the {planLabels[selectedPlan]} plan.
+              </DialogDescription>
+            </DialogHeader>
+            <p className="text-sm text-foreground mt-2">{contactCima.message}</p>
+            <Button asChild variant="hero" size="lg" className="w-full mt-4">
+              <a href={contactCima.href}>
+                <Mail className="w-4 h-4 mr-2" />
+                Email {contactCima.email}
+              </a>
             </Button>
-          </form>
-        </Form>
+          </>
+        ) : (
+          <>
+            <DialogHeader>
+              <DialogTitle className="text-xl">Complete Your Sign Up</DialogTitle>
+              <DialogDescription>
+                Fill in your details below and your account manager will be in touch to complete setup.
+              </DialogDescription>
+            </DialogHeader>
+
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4 mt-2">
+                {apiError && (
+                  <div className="bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-xl px-4 py-3 text-sm">
+                    {apiError}
+                  </div>
+                )}
+
+                <FormField
+                  control={form.control}
+                  name="fullName"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Full Name *</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Dr. Jane Smith" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Email *</FormLabel>
+                      <FormControl>
+                        <Input type="email" placeholder="jane@yourclinic.com" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="phone"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Phone *</FormLabel>
+                      <FormControl>
+                        <Input type="tel" placeholder="(555) 123-4567" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="practiceName"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Practice Name *</FormLabel>
+                      <FormControl>
+                        <Input placeholder={PLACEHOLDERS[specialty].checkout} {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="address"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Practice Address</FormLabel>
+                      <FormControl>
+                        <Input placeholder="123 Main St, City, State ZIP" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="specialty"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Specialty</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select your specialty" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {SPECIALTY_OPTIONS.map((option) => (
+                            <SelectItem key={option} value={option}>
+                              {option}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="acceptTerms"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-start space-x-3 space-y-0 pt-2">
+                      <FormControl>
+                        <Checkbox
+                          checked={field.value === true}
+                          onCheckedChange={(checked) =>
+                            field.onChange(checked === true ? true : undefined)
+                          }
+                          className="border-primary data-[state=checked]:bg-accent-orange data-[state=checked]:border-accent-orange"
+                        />
+                      </FormControl>
+                      <div className="space-y-1 leading-none">
+                        <FormLabel className="text-sm font-normal text-muted-foreground">
+                          I agree to the{" "}
+                          <Link
+                            href="/terms"
+                            target="_blank"
+                            className="underline text-foreground hover:text-accent-orange"
+                          >
+                            Terms of Service
+                          </Link>
+                          ,{" "}
+                          <Link
+                            href="/privacy"
+                            target="_blank"
+                            className="underline text-foreground hover:text-accent-orange"
+                          >
+                            Privacy Policy
+                          </Link>
+                          , and{" "}
+                          <Link
+                            href="/refund-policy"
+                            target="_blank"
+                            className="underline text-foreground hover:text-accent-orange"
+                          >
+                            Refund Policy
+                          </Link>
+                          .
+                        </FormLabel>
+                        <FormMessage />
+                      </div>
+                    </FormItem>
+                  )}
+                />
+
+                <Button
+                  type="submit"
+                  variant="hero"
+                  size="lg"
+                  className="w-full mt-4 group"
+                  disabled={isLoading}
+                >
+                  {isLoading ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                      Setting up your account...
+                    </>
+                  ) : (
+                    <>
+                      Submit
+                      <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </>
+                  )}
+                </Button>
+              </form>
+            </Form>
+          </>
+        )}
       </DialogContent>
     </Dialog>
   );
