@@ -174,8 +174,7 @@ const AdsIntakeModal = ({ open, onClose, selectedPlan }: AdsIntakeModalProps) =>
             <DialogHeader>
               <DialogTitle className="text-xl">Complete Your Sign Up</DialogTitle>
               <DialogDescription>
-                Fill in your details below to continue to payment for the{" "}
-                {planLabels[selectedPlan]} plan.
+                Fill in your details below and your account manager will be in touch to complete setup.
               </DialogDescription>
             </DialogHeader>
 
@@ -344,7 +343,7 @@ const AdsIntakeModal = ({ open, onClose, selectedPlan }: AdsIntakeModalProps) =>
                     </>
                   ) : (
                     <>
-                      Continue to Payment
+                      Submit
                       <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </>
                   )}
