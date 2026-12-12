@@ -3,10 +3,14 @@ import { BTN_PRIMARY, Eyebrow, WRAP } from "@/components/map/ui";
 
 const ADD_ONS = [
   { name: "Voice AI" },
+  { name: "AI Scribe" },
+  { name: "Insurance and Payments" },
+  { name: "Virtual Visits" },
   { name: "Patient Waiting Room" },
-  { name: "Telehealth" },
-  { name: "Custom AI Agent" },
   { name: "Consent & Education" },
+  { name: "Custom AI Agent" },
+  { name: "AI Video Ads" },
+  { name: "Training & Education" },
 ];
 
 /** One plan, no prices. Pricing is shared in the demo. */

@@ -13,6 +13,11 @@ GrowthOS is the CRM a specialty clinic runs on, with AI built into every stage. 
 - Provides unified inbox combining AI and human conversations
 - Manages patient pipelines and journey tracking
 - Sends consent-based follow-up to past inquirers and patients who opted in, with opt-out on every message
+- Moves patients through pipeline stages automatically: each stage can act when a patient arrives, hold them until required information is collected, move them on when a condition is met, and follow up if they stall
+- Collects insurance details and checks coverage with the payer before the consult (Insurance and Payments add-on)
+- Writes visit notes for clinicians from in-room visits, phone calls and video visits, with the patient's consent (AI Scribe add-on)
+- Runs the clinic phone line, video visits, tasks and team notes in the same patient record
+- Includes an iPhone app for the inbox, pipeline, calendar, clinic calls and AI Scribe
 - Delivers reporting on response times and conversion rates
 
 ## Key Features
