@@ -124,7 +124,7 @@ const aiEngagementCards = [
     icon: Bell,
     title: "Automated Follow-Up",
     description:
-      "Leads get nurtured via text and email for up to 21 days. No one falls through the cracks, and your staff doesn't have to remember a thing.",
+      "Follow-up continues by text and email for as long as you set, and stops the moment a patient replies or books. Your staff doesn't have to remember a thing.",
   },
   {
     icon: Users,
@@ -150,7 +150,7 @@ const inboxCards = [
     icon: MessageCircle,
     title: "Mobile App",
     description:
-      "Reply to patients, check pipeline status, and see bookings from your phone. Full CRM functionality on iOS and Android.",
+      "Reply to patients, move them through your pipeline, book appointments and take clinic calls from your iPhone.",
   },
   {
     icon: Phone,
@@ -216,7 +216,7 @@ const marketingCards = [
     icon: Zap,
     title: "Workflow Automations",
     description:
-      "Visual workflow builder: trigger actions on form submissions, pipeline changes, tags, dates, or custom events. 'If this, then that' for your entire clinic.",
+      "Set the rule where the work happens: on the form, the pipeline stage or the calendar. Stages move patients on by themselves when a form, tag, appointment, payment or date condition is met.",
   },
   {
     icon: Share2,

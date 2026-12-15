@@ -100,7 +100,7 @@ export const generateSoftwareSchema = ({
   description = "GrowthOS automates everything that happens to a patient outside the lab.",
   applicationCategory = "BusinessApplication",
   applicationSubCategory = "Healthcare Marketing Automation",
-  operatingSystem = "Web, iOS, Android",
+  operatingSystem = "Web, iOS",
   image = `${SITE_URL}/og-image.png`,
 }: SoftwareApplicationSchemaProps = {}) => ({
   "@context": "https://schema.org",

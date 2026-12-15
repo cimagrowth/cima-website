@@ -60,7 +60,7 @@ const capabilities: Capability[] = [
   {
     icon: Workflow,
     title: "Automations",
-    body: "Sequences, triggers, and a full workflow builder.",
+    body: "Rules on every form, stage and calendar, plus sequences and triggers.",
   },
   {
     icon: CalendarCheck,

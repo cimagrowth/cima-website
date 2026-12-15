@@ -3,7 +3,7 @@ import Demo from '@/views/Demo';
 
 export const metadata: Metadata = {
   title: 'Book a Demo | Cima Growth Solutions',
-  description: 'See how GrowthOS transforms patient acquisition for fertility clinics, med spas, and wellness centers.',
+  description: 'A 30-minute call on your patient journey. See how GrowthOS answers, follows up and moves every patient forward, then explore your own account.',
   keywords: [
     'GrowthOS demo', 'book a demo', 'healthcare CRM demo',
     'patient engagement demo', 'AI healthcare software trial', 'clinic software demo',
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://cimagrowth.com/demo' },
   openGraph: {
     title: 'Book a Demo | Cima Growth Solutions',
-    description: 'See how GrowthOS transforms patient acquisition for fertility clinics, med spas, and wellness centers.',
+    description: 'A 30-minute call on your patient journey. See how GrowthOS answers, follows up and moves every patient forward, then explore your own account.',
     url: 'https://cimagrowth.com/demo',
     siteName: 'Cima Growth Solutions',
     locale: 'en_US',
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Book a Demo | Cima Growth Solutions',
-    description: 'See how GrowthOS transforms patient acquisition for fertility clinics, med spas, and wellness centers.',
+    description: 'A 30-minute call on your patient journey. See how GrowthOS answers, follows up and moves every patient forward, then explore your own account.',
   },
 };
 
