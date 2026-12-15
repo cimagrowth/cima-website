@@ -127,6 +127,22 @@ function MapBody({ map, stats, specialty }: { map: GrowthosMap; stats: PlatformS
         </div>
       </section>
 
+      {/* The engine behind every stage */}
+      <section aria-labelledby="engine-band-title" className="border-t border-sand bg-mist py-10 md:py-12">
+        <div className={`${WRAP} flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-10`}>
+          <div className="flex flex-col gap-2">
+            <Eyebrow>The engine behind every stage</Eyebrow>
+            <p id="engine-band-title" className="max-w-[760px] text-[17px] font-semibold leading-relaxed text-teal-deep">
+              Each stage acts when a {PERSON[specialty].one} arrives, gets them Ready, moves them on and follows up if
+              they stall.
+            </p>
+          </div>
+          <Link href="/automation" className="shrink-0 text-base font-semibold text-teal underline underline-offset-2">
+            How automation works
+          </Link>
+        </div>
+      </section>
+
       {/* The nine stages: 1 to 8 here, Measure (stage 9) below */}
       {journey.map((stage, i) => (
         <section

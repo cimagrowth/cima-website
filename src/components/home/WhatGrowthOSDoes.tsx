@@ -14,7 +14,7 @@ const aroundItems = (person: string, people: string) => [
   },
   {
     title: "Ads in your own accounts",
-    body: "Run Google and Meta ads and see spend against booked consults, not clicks.",
+    body: "Run Google and Meta ads, see spend against booked consults, and report only qualified leads back to the ad platforms.",
   },
   {
     title: "Referral Partners",

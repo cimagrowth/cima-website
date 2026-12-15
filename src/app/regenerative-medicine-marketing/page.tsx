@@ -57,6 +57,11 @@ const content: SolutionLandingProps = {
         body: 'Delivers the right explainer, proof point, or answer at the right stage, building the trust that turns a researcher into a booked consult.',
       },
       {
+        icon: 'workflow',
+        title: 'Stages that move themselves',
+        body: 'Each pipeline stage sends what is needed, collects what is missing and moves the patient on when they book, pay or sign.',
+      },
+      {
         icon: 'shield',
         title: 'Guardrails you control',
         body: 'Clinical AI guardrails know what regenerative marketing must never claim, keeping every message on the right side of the line.',

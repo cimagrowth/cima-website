@@ -71,6 +71,11 @@ const content: SolutionLandingProps = {
         body: 'Rebooking and follow-up messages to your own patients and inquirers who opted in, including patients whose cycles paused and egg-freezing inquirers who went quiet, on their own timeline.',
       },
       {
+        icon: 'workflow',
+        title: 'Stages that move themselves',
+        body: 'Each pipeline stage sends what is needed, collects what is missing and moves the patient on when they book, pay or sign.',
+      },
+      {
         icon: 'shield',
         title: 'HIPAA compliant, BAA included, plus clinical guardrails',
         body: 'Patient data encrypted and handled to clinical standard with a BAA, and AI safety rules that know what a fertility conversation must never say.',

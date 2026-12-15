@@ -36,10 +36,12 @@ import {
   Clock,
   XCircle,
   Moon,
+  Video,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ADS_PAGE } from "@/content/specialty-pages";
 import { useSpecialty } from "@/contexts/SpecialtyContext";
+import { PERSON } from "@/content/specialty";
 import SpecialtyText from "@/components/specialty/SpecialtyText";
 
 const containerVariants = {
@@ -348,6 +350,21 @@ const AdsPage = () => {
   const [activeSpecialty, setActiveSpecialty] = useState("fertility");
   const { specialty } = useSpecialty();
   const adsCopy = ADS_PAGE[specialty];
+  // What you get: the shared list plus two cards that use the specialty's word for the people.
+  const allFeatures: { icon: typeof Bot; title: string; description: string; addOn?: boolean }[] = [
+    ...features,
+    {
+      icon: CheckCircle2,
+      title: "Qualified lead signal",
+      description: `Only leads your team has qualified are reported back to Google and Meta, so your ads learn from real ${PERSON[specialty].many}.`,
+    },
+    {
+      icon: Video,
+      title: "AI Video Ads",
+      addOn: true,
+      description: "Short video clips for your Meta ads, made from your campaign.",
+    },
+  ];
 
   // The headline tabs start on the visitor's specialty. Clicking a tab here
   // does not change the site specialty.
@@ -534,7 +551,7 @@ const AdsPage = () => {
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl lg:max-w-6xl mx-auto">
-            {features.map((feat, i) => (
+            {allFeatures.map((feat, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 40 }}
@@ -546,8 +563,13 @@ const AdsPage = () => {
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-orange to-secondary flex items-center justify-center mb-5">
                   <feat.icon className="w-6 h-6 text-white" />
                 </div>
-                <h3 className="text-heading-sm text-foreground mb-3">
+                <h3 className="text-heading-sm text-foreground mb-3 flex flex-wrap items-center gap-2">
                   {feat.title}
+                  {feat.addOn && (
+                    <span className="rounded-full bg-mist px-2.5 py-1 font-ui text-[12px] font-bold uppercase tracking-[0.06em] text-teal">
+                      Add-on
+                    </span>
+                  )}
                 </h3>
                 <p className="text-body text-muted-foreground">
                   <SpecialtyText text={feat.description} />
@@ -555,6 +577,12 @@ const AdsPage = () => {
               </motion.div>
             ))}
           </div>
+
+          <p className="text-center text-body mt-10">
+            <a href="/hipaa-safe-tracking" className="font-semibold text-teal underline underline-offset-2">
+              How privacy-safe tracking works
+            </a>
+          </p>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}

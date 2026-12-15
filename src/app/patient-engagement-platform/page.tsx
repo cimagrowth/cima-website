@@ -4,6 +4,7 @@ import { getGrowthosMap } from '@/lib/growthos-map';
 import MapStrip from '@/components/map/MapStrip';
 import { buildSolutionSchema } from '@/lib/solution-jsonld';
 import { AUDIT_CTA, AUDIT_URL } from '@/content/audit';
+import { FOLLOWUP_NAME } from '@/content/capabilities';
 
 const SLUG = 'patient-engagement-platform';
 const TITLE = 'Patient Engagement Platform for Clinics | GrowthOS';
@@ -54,8 +55,13 @@ const content: SolutionLandingProps = {
       },
       {
         icon: 'filter',
-        title: 'Leak-stage follow-up',
+        title: FOLLOWUP_NAME,
         body: 'When a patient stalls before booking, GrowthOS keeps the conversation going at exactly the right moment instead of letting it die.',
+      },
+      {
+        icon: 'workflow',
+        title: 'Stages that move themselves',
+        body: 'Each pipeline stage sends what is needed, collects what is missing and moves the patient on when they book, pay or sign.',
       },
       {
         icon: 'repeat',

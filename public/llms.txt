@@ -28,6 +28,13 @@ GrowthOS is the CRM a specialty clinic runs on, with AI built into every stage. 
 - Connects to Salesforce, HubSpot, GoHighLevel and Zoho, so a clinic can start on GrowthOS while still on its old CRM and move over fully when ready.
 - No per-lead fees
 
+## Pages
+
+- Automation (https://cimagrowth.com/automation): In GrowthOS every form, pipeline stage and calendar carries its own rules. Stages act when a patient arrives, collect what is missing, move patients on when a condition is met and follow up when they stall.
+- Insurance and Payments (https://cimagrowth.com/insurance): GrowthOS collects each patient's insurance, checks coverage with the payer before the consult, and carries on to estimates, payments, claims and denials. Built into your pipeline stages.
+- Patient chart (https://cimagrowth.com/chart): Every conversation, call, visit, form and document on one patient record. AI Scribe writes the visit note, medical records AI reads and summarizes uploaded outside records, tasks and notes keep the team in step, and it connects to your EHR.
+- Mobile app (https://cimagrowth.com/app): Reply to patients, move them through your pipeline, book appointments, take clinic calls and record visit notes from your iPhone.
+
 ## Pricing
 
 One plan, GrowthOS Growth: every stage of the GrowthOS Map, the built-in AI agents and Keep. Pricing is tailored to the clinic and number of locations, and shared in a demo (https://cimagrowth.com/demo). Monthly, six-month and annual terms.

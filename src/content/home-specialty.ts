@@ -54,7 +54,7 @@ const storyCards = (person: string, ready: string, track: string, back: string):
   },
   {
     title: "They don't fall off",
-    body: `Follow-up runs at every pipeline stage, so a stalled ${person.replace(/s$/, "")} gets a nudge before they go cold.`,
+    body: `Every pipeline stage moves ${person} on by itself when they book, pay or sign, and a stalled ${person.replace(/s$/, "")} gets a nudge before they go cold.`,
     href: "/map/book-and-show-up",
   },
   { title: "They get ready", body: ready, href: "/map/consult-to-commitment" },
@@ -80,7 +80,7 @@ const PROOF: HomeCopy["proof"] = {
 const fertility: HomeCopy = {
   hero: {
     pill: "The front-end operating system for fertility clinics",
-    h1: "Every patient answered, followed up and moved to treatment. Automatically.",
+    h1: "Stop the leak. Every patient answered, followed up and moved to treatment.",
     sub: "GrowthOS automates the entire patient journey outside the lab, from the first message to paid treatment and beyond. AI trained on your clinic answers in seconds, qualifies every inquiry and follows up at every stage, so no patient slips through when your team gets busy.",
   },
   proof: { ...PROOF, paidTreatment: true },
@@ -94,7 +94,7 @@ const fertility: HomeCopy = {
       lead: DOES_LEAD,
       cards: storyCards(
         "patients",
-        "Consents, education videos, records requests and payment links go out and get tracked to done.",
+        "Consents, education videos, records requests, insurance checks and payment links go out and get tracked to done.",
         "Cycle Coordinator books cycle-timed tests in the right window and checks in until they're done.",
         "Review requests, storage check-ins for eggs and embryos, and past-patient updates go out on schedule.",
       ),
@@ -130,7 +130,7 @@ export const HOME_COPY: Record<Specialty, HomeCopy> = {
   aesthetics: {
     hero: {
       pill: "The front-end operating system for aesthetics and med spa clinics",
-      h1: "Every client answered, followed up and booked. Automatically.",
+      h1: "Stop the leak. Every client answered, followed up and booked.",
       sub: "GrowthOS automates the entire client journey outside the treatment room, from the first message to booked treatment and the next visit. AI trained on your med spa answers in seconds, qualifies every inquiry and follows up at every stage, so no client slips through when your team gets busy.",
     },
     proof: {
@@ -186,7 +186,7 @@ export const HOME_COPY: Record<Specialty, HomeCopy> = {
   regenerative: {
     hero: {
       pill: "The front-end operating system for regenerative medicine clinics",
-      h1: "Every patient answered, followed up and moved to treatment. Automatically.",
+      h1: "Stop the leak. Every patient answered, followed up and moved to treatment.",
       sub: "GrowthOS automates the entire patient journey outside the treatment room, from the first message to paid treatment and the final follow-up. AI trained on your clinic answers in seconds, qualifies every inquiry and follows up at every stage, so no patient slips through when your team gets busy.",
     },
     proof: PROOF,
@@ -200,7 +200,7 @@ export const HOME_COPY: Record<Specialty, HomeCopy> = {
         lead: DOES_LEAD,
         cards: storyCards(
           "patients",
-          "Consents, education videos, records requests and payment links go out and get tracked to done.",
+          "Consents, education videos, records requests, insurance checks and payment links go out and get tracked to done.",
           "Treatment Coordinator books the next phase of each protocol in the right window and checks in until it is done.",
           "Review requests, check-ins about banked cells and unfinished series, and past-patient updates go out on schedule.",
         ),
@@ -237,7 +237,7 @@ export const HOME_COPY: Record<Specialty, HomeCopy> = {
   wellness: {
     hero: {
       pill: "The front-end operating system for wellness and integrative clinics",
-      h1: "Every patient answered, followed up and booked. Automatically.",
+      h1: "Stop the leak. Every patient answered, followed up and booked.",
       sub: "GrowthOS automates the entire patient journey outside the treatment room, from the first message to a started program and the next visit. AI trained on your practice answers in seconds, qualifies every inquiry and follows up at every stage, so no patient slips through when your team gets busy.",
     },
     proof: PROOF,
@@ -251,7 +251,7 @@ export const HOME_COPY: Record<Specialty, HomeCopy> = {
         lead: "One platform covers every step a patient takes with your practice. Your team sets the rules and steps in whenever they want.",
         cards: storyCards(
           "patients",
-          "Consents, education videos, records requests and payment links go out and get tracked to done.",
+          "Consents, education videos, records requests, insurance checks and payment links go out and get tracked to done.",
           "Treatment Coordinator books the next visit on each care plan in the right window and checks in until it is done.",
           "Review requests, reminders before packages and memberships expire, and past-patient updates go out on schedule.",
         ),

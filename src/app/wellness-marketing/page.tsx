@@ -62,6 +62,11 @@ const content: SolutionLandingProps = {
         body: 'Rebooking and follow-up messages to your own patients and inquirers who opted in, including lapsed members and unused packages, recovering revenue you already earned.',
       },
       {
+        icon: 'workflow',
+        title: 'Stages that move themselves',
+        body: 'Each pipeline stage sends what is needed, collects what is missing and moves the patient on when they book, pay or sign.',
+      },
+      {
         icon: 'megaphone',
         title: 'Ads that book appointments, measured',
         body: 'Campaigns in your own Google and Meta accounts, with healthcare keyword checks built in, measured against booked consults.',

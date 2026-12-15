@@ -54,6 +54,11 @@ const content: SolutionLandingProps = {
         body: 'Automated reminders and rebooking flows fill gaps and recover appointments before they become lost revenue.',
       },
       {
+        icon: 'workflow',
+        title: 'Stages that move themselves',
+        body: 'Each pipeline stage sends what is needed, collects what is missing and moves the patient on when they book, pay or sign.',
+      },
+      {
         icon: 'repeat',
         title: 'Membership and rebooking',
         body: 'GrowthOS keeps members and package clients active with rebooking and follow-up messages to your own patients and inquirers who opted in, lifting lifetime value.',
