@@ -412,7 +412,7 @@ const PrivacyPolicy = () => {
             <li><strong>Google (Google Cloud, Vertex AI)</strong>: Gemini API for specific text-generation tasks</li>
             <li><strong>SendGrid</strong>: transactional and marketing email delivery</li>
             <li><strong>Twilio</strong>: SMS and voice messaging infrastructure</li>
-            <li><strong>Paddle.com (Merchant of Record for online checkout), Whop, GoHighLevel, Stripe</strong>: billing and subscription management</li>
+            <li><strong>Paddle.com (Merchant of Record for online checkout), GoHighLevel, Stripe</strong>: billing and subscription management</li>
             <li><strong>Meta Platforms, Google</strong>: advertising delivery and measurement, and lead capture and messaging where enabled, when a customer connects those platforms</li>
           </ul>
           <p>
