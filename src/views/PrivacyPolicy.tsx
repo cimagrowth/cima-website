@@ -214,37 +214,34 @@ const PrivacyPolicy = () => {
               <tbody>
                 <tr>
                   <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Supabase</td>
-                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Backend infrastructure and authentication</td>
+                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Backend infrastructure, authentication and file storage</td>
                   <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Account credentials, user data</td>
                 </tr>
                 <tr>
-                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">OpenAI</td>
-                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">AI-powered chatbot and workflow assistance</td>
-                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">User messages (no PHI transmitted)</td>
-                </tr>
-                <tr>
                   <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Twilio</td>
-                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">SMS and voice communications</td>
-                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Phone numbers, message content</td>
+                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">In-app phone calls and video visits</td>
+                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Phone numbers, call and video media</td>
                 </tr>
                 <tr>
-                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Stripe</td>
-                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Payment processing (PCI DSS compliant)</td>
-                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Payment information (tokenized)</td>
+                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Expo</td>
+                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Push notification delivery and app updates</td>
+                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Device token, notification content, app version</td>
                 </tr>
                 <tr>
                   <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Apple Push Notification Service</td>
                   <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">iOS push notifications</td>
-                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Device token only</td>
+                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Device token and notification content</td>
                 </tr>
                 <tr>
                   <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Firebase Cloud Messaging</td>
                   <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Android push notifications</td>
-                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Device token only</td>
+                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Device token and notification content</td>
                 </tr>
               </tbody>
             </table>
           </div>
+          <p>A notification about a new message shows the contact&apos;s name and a short preview of the message. Other notifications carry no patient details.</p>
+          <p>The app contains no payment SDK, no AI provider SDK, no analytics or tracking SDK, no crash reporting SDK and no advertising SDK. AI features run on GrowthOS servers, not in the app.</p>
 
           <h3>E. Data Storage and Security</h3>
           <p>The GrowthOS mobile application employs the following security measures:</p>
