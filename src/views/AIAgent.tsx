@@ -13,12 +13,13 @@ import {
   Inbox,
   Globe,
   ChevronDown,
-  Plug,
+  Phone,
   Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AI_AGENT_EXAMPLE } from "@/content/specialty-pages";
 import { useSpecialty } from "@/contexts/SpecialtyContext";
+import { PERSON } from "@/content/specialty";
 import SpecialtyText from "@/components/specialty/SpecialtyText";
 import { SITE_NUMBERS } from "@/lib/site-stats";
 
@@ -37,10 +38,10 @@ const itemVariants = {
 
 const steps = [
   {
-    icon: Plug,
-    title: "Connect Your CRM",
+    icon: Globe,
+    title: "Train it on your clinic",
     description:
-      "Start while you are still on HubSpot, Salesforce or GoHighLevel, and move over fully when ready. Your data stays yours.",
+      "It reads your website and documents, and your team corrects it by chatting.",
   },
   {
     icon: Brain,
@@ -151,6 +152,16 @@ export interface AIAgentFigures {
 
 const AIAgent = ({ figures }: { figures: AIAgentFigures }) => {
   const { specialty } = useSpecialty();
+  // What it does: the shared list plus two cards that use the specialty's word for the person.
+  const allFeatures: { icon: typeof Clock; title: string; description: string; addOn?: boolean }[] = [
+    ...features,
+    { icon: Phone, title: "Voice AI", addOn: true, description: "Answers the phone, qualifies and books." },
+    {
+      icon: MessageSquare,
+      title: "Chat to text",
+      description: `A website chat can continue as a text conversation, so the ${PERSON[specialty].one} can leave the page.`,
+    },
+  ];
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const scrollTo = (id: string) => {
@@ -170,9 +181,6 @@ const AIAgent = ({ figures }: { figures: AIAgentFigures }) => {
             transition={{ duration: 0.6 }}
             className="text-center max-w-4xl lg:max-w-5xl mx-auto"
           >
-            <span className="inline-block bg-paper border border-sand shadow-[var(--shadow-sm)] text-clay font-ui text-sm font-semibold px-4 py-1.5 rounded-full mb-6">
-              Now Available
-            </span>
             <h1 className="font-display font-semibold tracking-[-.02em] text-display-lg md:text-display-xl text-teal-deep mb-6">
               Every patient inquiry answered, qualified and booked{" "}
               <span className="text-clay">in seconds, day or night.</span>
@@ -384,7 +392,7 @@ const AIAgent = ({ figures }: { figures: AIAgentFigures }) => {
             viewport={{ once: true, margin: "-50px" }}
             className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"
           >
-            {features.map((feature, i) => (
+            {allFeatures.map((feature, i) => (
               <motion.div
                 key={i}
                 variants={itemVariants}
@@ -393,8 +401,13 @@ const AIAgent = ({ figures }: { figures: AIAgentFigures }) => {
                 <div className="w-11 h-11 mb-4 rounded-xl bg-accent-orange/10 flex items-center justify-center">
                   <feature.icon className="w-5 h-5 text-accent-orange" />
                 </div>
-                <h3 className="text-heading-sm text-foreground mb-2">
+                <h3 className="text-heading-sm text-foreground mb-2 flex flex-wrap items-center gap-2">
                   {feature.title}
+                  {feature.addOn && (
+                    <span className="rounded-full bg-mist px-2.5 py-1 font-ui text-[12px] font-bold uppercase tracking-[0.06em] text-teal">
+                      Add-on
+                    </span>
+                  )}
                 </h3>
                 <p className="text-body-sm text-muted-foreground">
                   <SpecialtyText text={feature.description} />

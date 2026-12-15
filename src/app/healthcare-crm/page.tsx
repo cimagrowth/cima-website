@@ -4,6 +4,7 @@ import { getGrowthosMap } from '@/lib/growthos-map';
 import MapStrip from '@/components/map/MapStrip';
 import { buildSolutionSchema } from '@/lib/solution-jsonld';
 import { AUDIT_CTA, AUDIT_URL } from '@/content/audit';
+import { FOLLOWUP_NAME } from '@/content/capabilities';
 
 const SLUG = 'healthcare-crm';
 const TITLE = 'Healthcare CRM Built for Patient Acquisition | Cima';
@@ -49,8 +50,13 @@ const content: SolutionLandingProps = {
       },
       {
         icon: 'filter',
-        title: 'Leak-stage follow-up',
+        title: FOLLOWUP_NAME,
         body: 'GrowthOS works each pipeline stage, chasing the inquiries that stall before a consultation instead of letting them go quiet.',
+      },
+      {
+        icon: 'workflow',
+        title: 'Stages that move themselves',
+        body: 'Each pipeline stage sends what is needed, collects what is missing and moves the patient on when they book, pay or sign.',
       },
       {
         icon: 'inbox',

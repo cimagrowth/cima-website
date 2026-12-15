@@ -4,6 +4,7 @@ import { getGrowthosMap } from '@/lib/growthos-map';
 import MapStrip from '@/components/map/MapStrip';
 import { buildSolutionSchema } from '@/lib/solution-jsonld';
 import { AUDIT_CTA, AUDIT_URL } from '@/content/audit';
+import { FOLLOWUP_NAME } from '@/content/capabilities';
 
 const SLUG = 'patient-acquisition';
 const TITLE = 'Patient Acquisition Software for Specialty Clinics';
@@ -55,7 +56,12 @@ const content: SolutionLandingProps = {
       {
         icon: 'filter',
         title: 'Close the gaps',
-        body: 'Leak-stage follow-up recovers the inquiries that stall, the ones a CRM would simply log and forget.',
+        body: `${FOLLOWUP_NAME} recover the inquiries that stall, the ones a CRM would simply log and forget.`,
+      },
+      {
+        icon: 'workflow',
+        title: 'Stages that move themselves',
+        body: 'Each pipeline stage sends what is needed, collects what is missing and moves the patient on when they book, pay or sign.',
       },
       {
         icon: 'users',

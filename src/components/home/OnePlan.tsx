@@ -1,17 +1,6 @@
 import Link from "next/link";
 import { BTN_PRIMARY, Eyebrow, WRAP } from "@/components/map/ui";
-
-const ADD_ONS = [
-  { name: "Voice AI" },
-  { name: "AI Scribe" },
-  { name: "Insurance and Payments" },
-  { name: "Virtual Visits" },
-  { name: "Patient Waiting Room" },
-  { name: "Consent & Education" },
-  { name: "Custom AI Agent" },
-  { name: "AI Video Ads" },
-  { name: "Training & Education" },
-];
+import { ADD_ONS } from "@/content/capabilities";
 
 /** One plan, no prices. Pricing is shared in the demo. */
 export default function OnePlan() {

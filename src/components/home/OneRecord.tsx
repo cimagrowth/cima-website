@@ -1,15 +1,26 @@
 import Link from "next/link";
 import { SectionHead, WRAP } from "@/components/map/ui";
 import { IOS_APP_STORE_URL } from "@/content/apps";
+import { RECORDS_AI_LIVE } from "@/content/capabilities";
 
 // "One record, every tool your team uses" and the iPhone app band. Home page only.
 
-const tools = (person: string) => [
+type Tool = { title: string; tag?: string; body: string; href: string };
+
+// Shown first in the grid only once medical records AI is on for every clinic.
+const RECORDS_AI_TILE: Tool = {
+  title: "Medical records AI",
+  body: "Upload outside records, even hundreds of pages. GrowthOS reads them and gives you a summary you can check against the source page.",
+  href: "/chart#records",
+};
+
+const tools = (person: string): Tool[] => [
+  ...(RECORDS_AI_LIVE ? [RECORDS_AI_TILE] : []),
   {
     title: "AI Scribe",
     tag: "Add-on",
     body: `Visit notes written in your template while you talk to the ${person}: in the room, on a call or in a video visit. The ${person} agrees on their own phone first.`,
-    href: "/demo",
+    href: "/chart#scribe",
   },
   {
     title: "Clinic phone line",
@@ -25,8 +36,8 @@ const tools = (person: string) => [
   {
     title: "Insurance and Payments",
     tag: "Add-on",
-    body: `Insurance collected from the ${person} and coverage checked with the payer before the consult.`,
-    href: "/map/consult-to-commitment",
+    body: `Insurance collected from the ${person}, coverage checked with the payer, then estimates, payments and claims from the same record.`,
+    href: "/insurance",
   },
   {
     title: "Records retrieval",
@@ -36,7 +47,7 @@ const tools = (person: string) => [
   {
     title: "Tasks, notes and mentions",
     body: `Reminders for yourself or a teammate, internal notes and one shared inbox, all on the ${person}.`,
-    href: "/product#features",
+    href: "/chart#team",
   },
 ];
 
@@ -95,14 +106,19 @@ export default function OneRecord({ person = "patient" }: { person?: string }) {
                 Reply, book, call and move a {person} to the next stage from your phone. The same automations run
                 whether you tap on the desktop or the app.
               </p>
-              <a
-                href={IOS_APP_STORE_URL}
-                target="_blank"
-                rel="noopener"
-                className="mt-1 self-start text-base font-semibold text-paper underline underline-offset-2"
-              >
-                GrowthOS by Cima on the App Store
-              </a>
+              <div className="mt-1 flex flex-wrap items-center gap-x-6 gap-y-2">
+                <a
+                  href={IOS_APP_STORE_URL}
+                  target="_blank"
+                  rel="noopener"
+                  className="text-base font-semibold text-paper underline underline-offset-2"
+                >
+                  GrowthOS by Cima on the App Store
+                </a>
+                <Link href="/app" className="text-base font-semibold text-paper underline underline-offset-2">
+                  See the app
+                </Link>
+              </div>
             </div>
             <ul className="flex flex-col gap-3 lg:col-span-6">
               {APP_POINTS.map((p) => (

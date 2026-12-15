@@ -23,12 +23,12 @@ const moves = (person: string, people: string) => [
   {
     step: "3",
     title: "Move them on",
-    body: `"Move on when" rules advance ${people} by themselves when they book, pay, sign, reply or submit a form. Staff can approve each move first, and any move can be undone.`,
+    body: `"Move on when" rules advance ${people} by themselves when they book, pay, sign, reply or submit a form, or after a set time. Add conditions so a rule only applies to the right ${people}. Staff can approve each move first, and any move can be undone.`,
   },
   {
     step: "4",
     title: "Chase the stall",
-    body: `A ${person} who sits too long gets a follow-up by text, WhatsApp or email on the schedule you set for that stage, sent automatically or after a one-tap approval.`,
+    body: `A ${person} who sits too long gets a follow-up by text, WhatsApp or email on the schedule you set for that stage. Different ${people} in the same stage can get different follow-ups.`,
   },
 ];
 

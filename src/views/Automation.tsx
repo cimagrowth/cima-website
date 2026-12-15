@@ -36,6 +36,8 @@ const TRIGGERS = [
   "The patient replies",
   "An owner is assigned",
   "The patient is Ready",
+  "Insurance is verified",
+  "The patient opts out",
   "Days in the stage, or no activity",
   "Days before or after an appointment",
   "A date is reached",
@@ -56,7 +58,7 @@ const CONTROLS = [
   },
   {
     title: "One map of everything",
-    body: "The Automations map lists every rule in your clinic as a plain WHEN and THEN sentence, and warns you when two rules disagree.",
+    body: "The Automations page lists every rule in your clinic as a plain WHEN and THEN sentence, shows them on a map, and puts conflicts first.",
   },
 ];
 
@@ -103,6 +105,9 @@ export default function AutomationView() {
               </li>
             ))}
           </ul>
+          <p className="max-w-[760px] text-base leading-relaxed text-teal-deep/80 md:text-lg">
+            Every rule can carry conditions, so it applies to the right patients, the right team or the right location.
+          </p>
         </div>
       </section>
 

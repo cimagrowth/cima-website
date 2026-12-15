@@ -5,6 +5,7 @@ import { specializeMap } from '@/lib/specialty-map';
 import MapStrip from '@/components/map/MapStrip';
 import { buildSolutionSchema } from '@/lib/solution-jsonld';
 import { AUDIT_CTA, AUDIT_URL } from '@/content/audit';
+import { FOLLOWUP_NAME } from '@/content/capabilities';
 
 const SLUG = 'medical-practice-marketing';
 const TITLE = 'Medical Practice Software That Fills Your Calendar';
@@ -36,7 +37,7 @@ const content: SolutionLandingProps = {
     eyebrow: 'How GrowthOS solves it',
     heading: 'One platform for the entire funnel.',
     intro:
-      'GrowthOS gives your team inquiry capture, conversion, leak-stage follow-up, and retention in one place. The same system that creates the inquiry also answers it, books it, and brings the patient back.',
+      `GrowthOS gives your team inquiry capture, conversion, ${FOLLOWUP_NAME.toLowerCase()}, and retention in one place. The same system that creates the inquiry also answers it, books it, and brings the patient back.`,
     features: [
       {
         icon: 'megaphone',
@@ -52,6 +53,11 @@ const content: SolutionLandingProps = {
         icon: 'filter',
         title: 'Close the gaps',
         body: 'GrowthOS follows up at every pipeline stage, recovering the inquiries that stall after the first message.',
+      },
+      {
+        icon: 'workflow',
+        title: 'Stages that move themselves',
+        body: 'Each pipeline stage sends what is needed, collects what is missing and moves the patient on when they book, pay or sign.',
       },
       {
         icon: 'repeat',

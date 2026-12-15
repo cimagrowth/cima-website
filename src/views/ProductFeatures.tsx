@@ -28,6 +28,16 @@ import {
   Bell,
   Settings,
   MessageCircle,
+  PhoneIncoming,
+  Workflow,
+  ListChecks,
+  ListTodo,
+  StickyNote,
+  CalendarClock,
+  Mic,
+  UserCheck,
+  AlertTriangle,
+  Video,
 } from "lucide-react";
 
 const containerVariants = {
@@ -158,6 +168,18 @@ const inboxCards = [
     description:
       "Every missed call triggers an automatic text so you never lose a lead to voicemail.",
   },
+  {
+    icon: MessageSquare,
+    title: "Text under your clinic's name in Greece, Italy and the UK",
+    description:
+      "Texts to patients in these countries show your clinic's name as the sender.",
+  },
+  {
+    icon: PhoneIncoming,
+    title: "Caller name on incoming calls",
+    description:
+      "See who is calling before you answer.",
+  },
 ];
 
 const crmCards = [
@@ -196,6 +218,48 @@ const crmCards = [
     title: "Payment links",
     description:
       "Send invoices, collect deposits, and process payments. All inside the platform. Text-to-pay and payment links included.",
+  },
+  {
+    icon: Workflow,
+    title: "Move on when rules",
+    description:
+      "Stages move a patient on by themselves when they book, pay, sign, reply or submit a form.",
+  },
+  {
+    icon: ListChecks,
+    title: "Ready checklists per stage",
+    description:
+      "Each stage lists what a patient needs before moving on, and the AI asks for what is missing.",
+  },
+  {
+    icon: Zap,
+    title: "Automations page with conflict check",
+    description:
+      "Every rule in one list as a plain WHEN and THEN sentence, with conflicts shown first.",
+  },
+  {
+    icon: CreditCard,
+    title: "Insurance and Payments (Add-on)",
+    description:
+      "Insurance collected and coverage checked with the payer, then estimates, payments and claims.",
+  },
+  {
+    icon: ListTodo,
+    title: "Tasks and reminders",
+    description:
+      "For yourself or a teammate, on a patient or on their own.",
+  },
+  {
+    icon: StickyNote,
+    title: "Internal notes and mentions",
+    description:
+      "Notes the patient never sees, with a mention to pull a teammate in.",
+  },
+  {
+    icon: CalendarClock,
+    title: "Patient reschedule link in every confirmation",
+    description:
+      "Patients can move their own appointment from the confirmation message.",
   },
 ];
 
@@ -247,6 +311,12 @@ const marketingCards = [
     title: "Landing Pages & Funnels",
     description:
       "Build high-converting landing pages, opt-in funnels, and microsites. No developer needed. Templates designed for healthcare conversions.",
+  },
+  {
+    icon: Mail,
+    title: "Newsletter builder",
+    description:
+      "Build and send newsletters to patients who opted in.",
   },
 ];
 
@@ -322,6 +392,12 @@ const recordsCards = [
     description:
       "HIPAA-compliant e-signature consent flow. Patients authorize record retrieval from their phone in under a minute.",
   },
+  {
+    icon: Mic,
+    title: "AI Scribe (Add-on)",
+    description:
+      "Visit notes written in your template from the room, a call, dictation or a video visit, with the patient's consent.",
+  },
 ];
 
 const enterpriseCards = [
@@ -342,6 +418,24 @@ const enterpriseCards = [
     title: "API & Integrations",
     description:
       "Full API access for connecting to EMRs, billing systems, and existing tools. Runs alongside HubSpot, Salesforce, or Tebra during migration.",
+  },
+  {
+    icon: UserCheck,
+    title: "Roles and assigned-patients access",
+    description:
+      "Decide who can see and change what, down to only the patients assigned to them.",
+  },
+  {
+    icon: AlertTriangle,
+    title: "Alerts when a connection breaks",
+    description:
+      "Your team is told when a connected account or integration stops working.",
+  },
+  {
+    icon: Video,
+    title: "Microsoft Teams and Microsoft Bookings",
+    description:
+      "Connect Microsoft Teams and Microsoft Bookings to GrowthOS, as well as Zoom.",
   },
 ];
 

@@ -56,7 +56,8 @@ const navLinks: NavLink[] = [
         heading: "Get them ready",
         items: [
           { href: "/consent", label: "Consent and education" },
-          { href: "/map/consult-to-commitment", label: "Insurance and Payments" },
+          { href: "/insurance", label: "Insurance and Payments" },
+          { href: "/chart", label: "Patient chart and AI Scribe" },
           { href: "/chartai", label: "Records retrieval" },
         ],
       },
@@ -70,6 +71,7 @@ const navLinks: NavLink[] = [
       {
         heading: "Run the clinic",
         items: [
+          { href: "/app", label: "Mobile app" },
           { href: "/map/book-and-show-up", label: "Virtual Visits" },
           { href: "/training", label: "Training" },
           { href: "/product", label: "Everything in GrowthOS" },
