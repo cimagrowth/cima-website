@@ -64,7 +64,7 @@ const navLinks: NavLink[] = [
       {
         heading: "Keep them",
         items: [
-          { href: "/map/in-treatment", label: "Cycle Coordinator" },
+          { href: "/map/in-treatment", label: "In treatment" },
           { href: "/keep", label: "Keep" },
         ],
       },

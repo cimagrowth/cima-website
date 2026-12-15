@@ -1,6 +1,6 @@
 // Switches for copy that depends on what is live in GrowthOS.
 // Flip a value only when the GrowthOS Weekly Changelog says so.
-export const RECORDS_AI_LIVE = false;      // medical records AI + Full patient summary, on for all clinics
+export const RECORDS_AI_LIVE = true;      // medical records AI + Full patient summary, on for all clinics
 export const ANDROID_APP_LIVE = false;     // a public Google Play listing exists
 export const FOLLOWUP_NAME = "Pipeline follow-ups"; // public name of the stalled-patient follow-up system
 

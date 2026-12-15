@@ -41,13 +41,13 @@ const steps = [
     icon: Globe,
     title: "Train it on your clinic",
     description:
-      "It reads your website and documents, and your team corrects it by chatting.",
+      "It reads your website and documents, and learns your services, FAQs and your clinic's tone and wording.",
   },
   {
     icon: Brain,
-    title: "Train Your AI Front Desk",
+    title: "Set its rules in plain language",
     description:
-      "Upload your services, FAQs, booking rules, and qualification criteria. The AI learns your clinic's tone and wording.",
+      "Tell it what to ask, when to book and when to hand over to a person. Your team corrects it by chatting.",
   },
 ];
 

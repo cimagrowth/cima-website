@@ -1,24 +1,27 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { BTN_OUTLINE, BTN_PRIMARY, Eyebrow, H2, SectionHead, WRAP } from "@/components/map/ui";
 import StageEngine from "@/components/home/StageEngine";
 import LeakMapCTA from "@/components/home/LeakMapCTA";
+import BySpecialty from "@/components/specialty/BySpecialty";
+import { PERSON, SPECIALTIES, type Specialty } from "@/content/specialty";
 import { AUDIT_CTA_SHORT, AUDIT_URL } from "@/content/audit";
 
-// /automation: how automation works in GrowthOS. Specialty-neutral copy, so the
-// page reads the same whichever specialty the visitor picked.
+// /automation: how automation works in GrowthOS. Specialty-neutral copy; only
+// the word for the person changes, so the page reads the same for every specialty.
 
-const PLACES = [
+const places = (who: string) => [
   {
     title: "On the form",
     body: "What happens when it is submitted: which pipeline and stage, who owns the lead, which follow-up starts, whether a payment is taken.",
   },
   {
     title: "On the pipeline stage",
-    body: "What the stage sends on arrival, what a patient needs before leaving, what moves them on, and when to follow up if they stall.",
+    body: `What the stage sends on arrival, what a ${who} needs before leaving, what moves them on, and when to follow up if they stall.`,
   },
   {
     title: "On the calendar",
-    body: "What a booking does: confirmations and reminders, the forms and consents that go out, and the stage the patient moves to.",
+    body: `What a booking does: confirmations and reminders, the forms and consents that go out, and the stage the ${who} moves to.`,
   },
   {
     title: "By telling the AI",
@@ -26,35 +29,35 @@ const PLACES = [
   },
 ];
 
-const TRIGGERS = [
+const triggers = (Who: string) => [
   "A form is submitted",
   "A tag is added or removed",
   "A field changes or equals a value",
   "An appointment is booked, attended, missed or cancelled",
   "An invoice is paid",
   "A consent is signed",
-  "The patient replies",
+  `${Who} replies`,
   "An owner is assigned",
-  "The patient is Ready",
+  `${Who} is Ready`,
   "Insurance is verified",
-  "The patient opts out",
+  `${Who} opts out`,
   "Days in the stage, or no activity",
   "Days before or after an appointment",
   "A date is reached",
 ];
 
-const CONTROLS = [
+const controls = (who: string, many: string) => [
   {
     title: "Ask staff first",
     body: "Any rule can suggest the move and wait for a person to approve or decline it.",
   },
   {
     title: "Undo any move",
-    body: "Every automatic move is recorded on the patient and can be reversed.",
+    body: `Every automatic move is recorded on the ${who} and can be reversed.`,
   },
   {
     title: "Forward only, unless you say so",
-    body: "Rules move patients forward by default, and a new rule applies from now on, with a preview of who it would affect.",
+    body: `Rules move ${many} forward by default, and a new rule applies from now on, with a preview of who it would affect.`,
   },
   {
     title: "One map of everything",
@@ -62,7 +65,10 @@ const CONTROLS = [
   },
 ];
 
-export default function AutomationView() {
+function AutomationBody({ specialty }: { specialty: Specialty }) {
+  const who = PERSON[specialty].one;
+  const many = PERSON[specialty].many;
+  const Who = PERSON[specialty].One;
   return (
     <>
       <section aria-labelledby="automation-title" className="pb-14 pt-10 md:pb-20 md:pt-14">
@@ -98,7 +104,7 @@ export default function AutomationView() {
             side="A purple Automated label marks every place a rule is running, so nothing happens that your team cannot find."
           />
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {PLACES.map((p) => (
+            {places(who).map((p) => (
               <li key={p.title} className="flex flex-col gap-2 rounded-2xl border border-sand bg-paper p-6">
                 <h3 className="text-[18px] font-bold text-teal-deep">{p.title}</h3>
                 <p className="text-[15px] leading-normal text-teal-deep/80">{p.body}</p>
@@ -106,27 +112,27 @@ export default function AutomationView() {
             ))}
           </ul>
           <p className="max-w-[760px] text-base leading-relaxed text-teal-deep/80 md:text-lg">
-            Every rule can carry conditions, so it applies to the right patients, the right team or the right location.
+            Every rule can carry conditions, so it applies to the right {many}, the right team or the right location.
           </p>
         </div>
       </section>
 
-      <StageEngine showLink={false} />
+      <StageEngine showLink={false} person={who} people={many} />
 
       <section aria-labelledby="triggers-title" className="py-20 md:py-24">
         <div className={`${WRAP} grid gap-10 lg:grid-cols-12`}>
           <div className="flex flex-col gap-4 lg:col-span-5">
             <Eyebrow>Move on when</Eyebrow>
             <H2 id="triggers-title" className="text-teal-deep">
-              Almost anything can move a patient to the next stage.
+              Almost anything can move a {who} to the next stage.
             </H2>
             <p className="text-base leading-relaxed text-teal-deep/80 md:text-lg">
               Pick the trigger, add conditions if you need them, and choose the stage. A rule can cover one stage or
-              the whole pipeline, and it can wait until the patient is Ready.
+              the whole pipeline, and it can wait until the {who} is Ready.
             </p>
           </div>
           <ul className="grid gap-2.5 sm:grid-cols-2 lg:col-span-7">
-            {TRIGGERS.map((t) => (
+            {triggers(Who).map((t) => (
               <li key={t} className="rounded-xl border border-sand bg-paper px-4 py-3 text-[15px] font-semibold text-teal-deep">
                 {t}
               </li>
@@ -144,7 +150,7 @@ export default function AutomationView() {
             side="Automation that surprises people gets switched off. Every rule here can be read, previewed, approved and undone."
           />
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {CONTROLS.map((c) => (
+            {controls(who, many).map((c) => (
               <li key={c.title} className="flex flex-col gap-2 rounded-2xl bg-white/10 p-6">
                 <h3 className="text-[18px] font-bold text-paper">{c.title}</h3>
                 <p className="text-[15px] leading-normal text-paper/85">{c.body}</p>
@@ -160,4 +166,11 @@ export default function AutomationView() {
       <LeakMapCTA />
     </>
   );
+}
+
+export default function AutomationView() {
+  const variants = Object.fromEntries(
+    SPECIALTIES.map(({ key }) => [key, <AutomationBody key={key} specialty={key} />]),
+  ) as Record<Specialty, ReactNode>;
+  return <BySpecialty {...variants} />;
 }
