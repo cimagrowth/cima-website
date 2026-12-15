@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "@/hooks/use-toast";
+import { checkoutOutcome, type ContactCimaState } from "@/lib/checkout-contact-cima";
 
 type PlanType = "monthly" | "annual";
 
@@ -19,6 +20,7 @@ export interface CheckoutCustomerInfo {
 export function useCheckout() {
   const [isLoading, setIsLoading] = useState<PlanType | null>(null);
   const [pendingPlan, setPendingPlan] = useState<PlanType | null>(null);
+  const [contactCima, setContactCima] = useState<ContactCimaState | null>(null);
   const { session } = useAuth();
   const subscription = { subscribed: false };
   const router = useRouter();
@@ -32,15 +34,19 @@ export function useCheckout() {
       });
       return;
     }
+    setContactCima(null);
     setPendingPlan(plan);
   };
 
   const cancelCheckout = () => {
+    setContactCima(null);
     setPendingPlan(null);
   };
 
   const handleCheckout = async (plan: PlanType, customerInfo: CheckoutCustomerInfo) => {
     setIsLoading(plan);
+    // Stays open on the Contact Cima state; closes after a redirect or an error.
+    let keepOpen = false;
 
     try {
       const headers: Record<string, string> = {};
@@ -56,10 +62,13 @@ export function useCheckout() {
 
       if (error) throw error;
 
-      if (data?.url) {
-        window.location.href = data.url;
+      // Never follow a Whop or null url (see src/lib/checkout-contact-cima.ts).
+      const outcome = checkoutOutcome(data, plan === "annual" ? "GrowthOS Annual" : "GrowthOS Monthly");
+      if (outcome.kind === "redirect") {
+        window.location.href = outcome.url;
       } else {
-        throw new Error("No checkout URL returned");
+        setContactCima(outcome);
+        keepOpen = true;
       }
     } catch (err) {
       console.error("Checkout error:", err);
@@ -70,7 +79,7 @@ export function useCheckout() {
       });
     } finally {
       setIsLoading(null);
-      setPendingPlan(null);
+      if (!keepOpen) setPendingPlan(null);
     }
   };
 
@@ -116,6 +125,7 @@ export function useCheckout() {
   return {
     isLoading,
     pendingPlan,
+    contactCima,
     initiateCheckout,
     cancelCheckout,
     handleCheckout,
