@@ -228,9 +228,9 @@ const PrivacyPolicy = () => {
                   <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Phone numbers, message content</td>
                 </tr>
                 <tr>
-                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Paddle, PayPal</td>
-                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Payment processing and invoicing</td>
-                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Billing contact and payment details, handled by the provider</td>
+                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Stripe</td>
+                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Payment processing (PCI DSS compliant)</td>
+                  <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Payment information (tokenized)</td>
                 </tr>
                 <tr>
                   <td className="border border-gray-300 dark:border-gray-600 px-4 py-2">Apple Push Notification Service</td>
