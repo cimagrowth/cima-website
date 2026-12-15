@@ -29,18 +29,18 @@ const places = (who: string) => [
   },
 ];
 
-const triggers = (Who: string) => [
+const triggers = (who: string) => [
   "A form is submitted",
   "A tag is added or removed",
   "A field changes or equals a value",
   "An appointment is booked, attended, missed or cancelled",
   "An invoice is paid",
   "A consent is signed",
-  `${Who} replies`,
+  `The ${who} replies`,
   "An owner is assigned",
-  `${Who} is Ready`,
+  `The ${who} is Ready`,
   "Insurance is verified",
-  `${Who} opts out`,
+  `The ${who} opts out`,
   "Days in the stage, or no activity",
   "Days before or after an appointment",
   "A date is reached",
@@ -68,7 +68,6 @@ const controls = (who: string, many: string) => [
 function AutomationBody({ specialty }: { specialty: Specialty }) {
   const who = PERSON[specialty].one;
   const many = PERSON[specialty].many;
-  const Who = PERSON[specialty].One;
   return (
     <>
       <section aria-labelledby="automation-title" className="pb-14 pt-10 md:pb-20 md:pt-14">
@@ -132,7 +131,7 @@ function AutomationBody({ specialty }: { specialty: Specialty }) {
             </p>
           </div>
           <ul className="grid gap-2.5 sm:grid-cols-2 lg:col-span-7">
-            {triggers(Who).map((t) => (
+            {triggers(who).map((t) => (
               <li key={t} className="rounded-xl border border-sand bg-paper px-4 py-3 text-[15px] font-semibold text-teal-deep">
                 {t}
               </li>

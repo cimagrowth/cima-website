@@ -5,13 +5,15 @@ import { RECORDS_AI_LIVE } from "@/content/capabilities";
 
 // "One record, every tool your team uses" and the iPhone app band. Home page only.
 
-type Tool = { title: string; tag?: string; body: string; href: string };
+// wide: takes a full row, so the six tiles below it stay in even rows at every width.
+type Tool = { title: string; tag?: string; body: string; href: string; wide?: boolean };
 
 // Shown first in the grid only once medical records AI is on for every clinic.
 const RECORDS_AI_TILE: Tool = {
   title: "Medical records AI",
   body: "Upload outside records, even hundreds of pages. GrowthOS reads them and gives you a summary you can check against the source page.",
   href: "/chart#records",
+  wide: true,
 };
 
 const tools = (person: string): Tool[] => [
@@ -70,7 +72,7 @@ export default function OneRecord({ person = "patient" }: { person?: string }) {
           />
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tools(person).map((t) => (
-              <li key={t.title}>
+              <li key={t.title} className={t.wide ? "sm:col-span-2 lg:col-span-3" : undefined}>
                 <Link
                   href={t.href}
                   className="flex h-full flex-col gap-2 rounded-2xl border border-sand bg-paper p-6 transition-colors hover:border-teal/50"
