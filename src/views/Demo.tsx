@@ -16,6 +16,11 @@ const ANON_KEY =
   "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1vbXNzYnpsb2Zqb2Rxb2R2dnZrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE3NzM0NDUsImV4cCI6MjA4NzM0OTQ0NX0.0fhNF9sTDBee9SOqM0OazVITv2wtfKkNsGz7GHPriTE";
 const FORM_ID = "059ef2d4-830d-403d-831f-23c4d82a91a6";
 
+// Same A2P opt-in language as the Contact and Speaking forms. Optional, never
+// a condition of submitting. GrowthOS only texts people who tick it.
+const SMS_CONSENT_TEXT =
+  "I agree to receive SMS messages from Cima Growth Solutions at the phone number provided regarding consultation scheduling, GrowthOS onboarding updates, and educational resources. Up to 4 msgs/month. Consent is not a condition of purchase. Msg & data rates may apply. Reply STOP to opt out, HELP for help. View our Privacy Policy.";
+
 const industryOptions = [
   { label: "Fertility", value: "fertility" },
   { label: "Wellness", value: "wellness" },
@@ -63,6 +68,7 @@ const Demo = () => {
     primary_goal: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [smsConsent, setSmsConsent] = useState(false);
   const { specialty, ready, chosen } = useSpecialty();
   // Start on the visitor's chosen specialty while the field is still empty.
   useEffect(() => {
@@ -119,6 +125,10 @@ const Demo = () => {
             industry: formData.industry,
             role: formData.role || "",
             primary_goal: formData.primary_goal,
+            // Consent only counts when there is a number to text.
+            sms_consent_given: smsConsent && !!formData.phone,
+            sms_consent_timestamp: new Date().toISOString(),
+            sms_consent_text: SMS_CONSENT_TEXT,
           },
           source_url: window.location.href,
           utm_source: params.get("utm_source") || attribution.utm_source || "",
@@ -319,6 +329,33 @@ const Demo = () => {
                       onChange={handleChange}
                       className="h-12 border-border focus:border-accent-orange focus:ring-accent-orange"
                     />
+                  </div>
+
+                  {/* SMS Consent: TCR / A2P 10DLC compliance. Optional. DO NOT REMOVE */}
+                  <div className="flex items-start gap-3">
+                    <input
+                      type="checkbox"
+                      id="sms_consent"
+                      name="sms_consent"
+                      checked={smsConsent}
+                      onChange={(e) => setSmsConsent(e.target.checked)}
+                      disabled={isSubmitting}
+                      className="mt-1 h-5 w-5 shrink-0 cursor-pointer rounded border-2 border-border accent-accent-orange focus:ring-2 focus:ring-accent-orange/40"
+                    />
+                    <label
+                      htmlFor="sms_consent"
+                      className="cursor-pointer text-xs leading-relaxed text-muted-foreground"
+                    >
+                      I agree to receive SMS messages from Cima Growth Solutions at the phone
+                      number provided regarding consultation scheduling, GrowthOS onboarding
+                      updates, and educational resources. Up to 4 msgs/month. Consent is not a
+                      condition of purchase. Msg &amp; data rates may apply. Reply STOP to opt out,
+                      HELP for help. View our{" "}
+                      <a href="/privacy" className="underline underline-offset-2 hover:text-accent-orange">
+                        Privacy Policy
+                      </a>
+                      .
+                    </label>
                   </div>
 
                   <div>
