@@ -112,6 +112,9 @@ function AutomationBody({ specialty }: { specialty: Specialty }) {
           </ul>
           <p className="max-w-[760px] text-base leading-relaxed text-teal-deep/80 md:text-lg">
             Every rule can carry conditions, so it applies to the right {many}, the right team or the right location.
+            Stage reminders can use a different text and branded email for each follow-up day, with recipient
+            controls, and queued messages cancel the moment reminders are switched off. Reactivation campaigns
+            can hold weekend sends and skip {many} already active in another sequence.
           </p>
         </div>
       </section>

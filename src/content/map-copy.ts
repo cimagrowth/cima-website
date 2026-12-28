@@ -18,7 +18,7 @@ export const STAGE_COPY: Record<StageKey, { leak: string; fix: string }> = {
   },
   book: {
     leak: "The consult is booked, then missed, and nobody follows up.",
-    fix: "Appointments syncs every booking and sends reminders on the channel the patient chose. Consult briefings give your team a written summary before each consult. The Waiting Room and Telehealth run the visit itself.",
+    fix: "Appointments syncs every booking and sends reminders on the channel the patient chose. Consult briefings give your team a written summary before each consult. The Waiting Room sends updates by WhatsApp or email, checks patients in with one click, and can run a Room Board, a front-desk checklist and tablet Kiosk Mode. Telehealth runs the video visit.",
   },
   commit: {
     leak: "The consult happens, the commitment does not. Paperwork, records and cost stall the yes.",

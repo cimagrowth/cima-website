@@ -81,7 +81,11 @@ function InsuranceBody({ specialty }: { specialty: Specialty }) {
 
       <section aria-labelledby="collect-title" className="pb-20 md:pb-24">
         <div className={`${WRAP} flex flex-col gap-10`}>
-          <SectionHead titleId="collect-title" title="Collect it without a phone call." />
+          <SectionHead
+            titleId="collect-title"
+            title="Collect it without a phone call."
+            side={`Every clinic starts with standard primary and secondary insurance fields on the ${person} record, so intake form answers and card photos flow straight into Insurance and Payments.`}
+          />
           <CardGrid cards={collect(person)} />
         </div>
       </section>

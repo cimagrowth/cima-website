@@ -15,14 +15,20 @@ import { AUDIT_CTA_SHORT, AUDIT_URL } from "@/content/audit";
 // only when RECORDS_AI_LIVE is true.
 
 const RECORD: Card[] = [
-  { title: "Every conversation", body: "Text, WhatsApp, email, web chat, social messages and calls in one thread." },
+  {
+    title: "Every conversation",
+    body: "Text, WhatsApp, email, web chat, social messages and calls in one thread. Turn on automatic chat summaries and each quiet AI conversation leaves a short recap in Notes, without overwriting staff edits.",
+  },
   { title: "Every visit", body: "Appointments, video visits and the notes from each." },
   { title: "Every document", body: "Forms, consents, files and insurance cards." },
   { title: "Every next step", body: "The stage they are in, what they still need and who owns it." },
 ];
 
 const scribeSteps = (person: string): Card[] => [
-  { title: "Record", body: "Recording keeps going with your screen locked." },
+  {
+    title: "Record",
+    body: "Recording keeps going with your screen locked. On a virtual visit, if a microphone drops the visit switches to another, and AI Scribe alerts the clinician if no audio is coming through.",
+  },
   { title: "Review", body: `A clinical note in your own template, with a plain-language summary for the ${person}.` },
   { title: "Sign", body: "Edit, sign, or amend later with a reason." },
   { title: "Send", body: "To your EHR, with follow-up tasks suggested for your team." },
@@ -82,6 +88,10 @@ function ChartBody({ specialty }: { specialty: Specialty }) {
         <div className={`${WRAP} flex flex-col gap-10`}>
           <SectionHead titleId="record-title" title="Everything in one place." />
           <CardGrid cards={RECORD} cols="lg:grid-cols-4" />
+          <p className="max-w-[760px] text-base leading-relaxed text-teal-deep/80 md:text-lg">
+            When staff create a {person} field, GrowthOS flags one that already means the same thing.
+            Admins can review overlapping fields without changing any data.
+          </p>
         </div>
       </section>
 
@@ -143,8 +153,12 @@ function ChartBody({ specialty }: { specialty: Specialty }) {
       </section>
 
       <section aria-label="EHR and practice systems" className="pb-4">
-        <div className={WRAP}>
+        <div className={`${WRAP} flex flex-col gap-5`}>
           <IntegrationsPanel showCrm={false} />
+          <p className="max-w-[760px] text-base leading-relaxed text-teal-deep/80 md:text-lg">
+            Where the chart connection supports two-way filing, call notes, visit notes and documents
+            land on the {person} record, and provider busy times stay synced with booking calendars.
+          </p>
         </div>
       </section>
     </>
