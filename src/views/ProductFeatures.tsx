@@ -441,7 +441,7 @@ const enterpriseCards = [
     icon: Settings,
     title: "API & Integrations",
     description:
-      "Full API access for connecting to EMRs, billing systems, and existing tools. Runs alongside HubSpot, Salesforce, or Tebra during migration.",
+      "Full API access for connecting to EMRs, billing systems, and existing tools. Runs alongside HubSpot or Salesforce during migration.",
   },
   {
     icon: UserCheck,

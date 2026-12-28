@@ -1,4 +1,31 @@
-import { ANY_EHR_LINE, EHR_SYSTEMS, OTHER_CRMS, PRIMARY_CRMS } from "@/content/integrations";
+import {
+  ANY_EHR_LINE,
+  EHR_CONNECTED_TODAY,
+  EHR_CONNECTED_TODAY_LABEL,
+  EHR_IN_BUILD_LABEL,
+  EHR_IN_BUILD_OR_ON_REQUEST,
+  OTHER_CRMS,
+  PRIMARY_CRMS,
+} from "@/content/integrations";
+
+function EhrChips({ names, emphasized = false }: { names: readonly string[]; emphasized?: boolean }) {
+  return (
+    <ul className="flex flex-wrap gap-2">
+      {names.map((n) => (
+        <li
+          key={n}
+          className={
+            emphasized
+              ? "rounded-xl border-[1.5px] border-teal px-3.5 py-2.5 text-[15px] font-bold text-teal"
+              : "rounded-xl border border-sand px-3.5 py-2.5 text-[15px] font-semibold text-teal-deep/80"
+          }
+        >
+          {n}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 /** "Works with what you run today": CRM row and the public EHR list. */
 export default function IntegrationsPanel({ showCrm = true, className = "" }: { showCrm?: boolean; className?: string }) {
@@ -22,15 +49,16 @@ export default function IntegrationsPanel({ showCrm = true, className = "" }: { 
           </ul>
         </div>
       )}
-      <div className="flex flex-col gap-2.5">
+      <div className="flex flex-col gap-4">
         <p className="text-[13px] font-bold text-teal-deep/75">EHR AND PRACTICE SYSTEMS</p>
-        <ul className="flex flex-wrap gap-2">
-          {EHR_SYSTEMS.map((n) => (
-            <li key={n} className="rounded-xl border border-sand px-3.5 py-2.5 text-[15px] font-semibold text-teal-deep/80">
-              {n}
-            </li>
-          ))}
-        </ul>
+        <div className="flex flex-col gap-2.5">
+          <p className="text-[13px] font-bold text-teal-deep/75">{EHR_CONNECTED_TODAY_LABEL}</p>
+          <EhrChips names={EHR_CONNECTED_TODAY} emphasized />
+        </div>
+        <div className="flex flex-col gap-2.5">
+          <p className="text-[13px] font-bold text-teal-deep/75">{EHR_IN_BUILD_LABEL}</p>
+          <EhrChips names={EHR_IN_BUILD_OR_ON_REQUEST} />
+        </div>
         <p className="text-[15px] font-semibold text-teal">{ANY_EHR_LINE}</p>
       </div>
       {showCrm && (

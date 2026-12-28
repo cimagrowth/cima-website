@@ -108,7 +108,7 @@ const modes: Mode[] = [
     title: "Transition Mode",
     subtitle: "Switch on your schedule",
     description:
-      "Already on HubSpot, Salesforce, or Tebra? Import tools move contacts, deals, workflows and email templates at your pace, with field mapping and a parallel run while your team keeps working.",
+      "Already on HubSpot or Salesforce? Import tools move contacts, deals, workflows and email templates at your pace, with field mapping and a parallel run while your team keeps working.",
     featured: true,
   },
   {
