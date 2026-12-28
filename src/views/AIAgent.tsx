@@ -331,6 +331,17 @@ const AIAgent = ({ figures }: { figures: AIAgentFigures }) => {
               </motion.div>
             ))}
           </motion.div>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="max-w-3xl mx-auto mt-10 text-center text-body text-muted-foreground"
+          >
+            Turn on automatic chat summaries so every quiet AI conversation leaves a short recap in
+            the {PERSON[specialty].one}&apos;s Notes, keeping staff up to date without overwriting
+            their edits.
+          </motion.p>
         </div>
       </section>
 

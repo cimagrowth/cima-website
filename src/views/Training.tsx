@@ -87,6 +87,24 @@ const Training = () => {
         </div>
       </section>
 
+      {/* GrowthOS Bootcamp: how the team learns the platform itself */}
+      <section className="section-padding-sm bg-paper relative overflow-hidden">
+        <div className="container-tight relative z-10">
+          <motion.div {...fadeUp} className="max-w-3xl mx-auto">
+            <Eyebrow>GrowthOS Bootcamp</Eyebrow>
+            <h2 className="font-display text-[clamp(24px,3vw,36px)] font-semibold tracking-tight text-foreground leading-tight mb-4">
+              Learn GrowthOS itself, role by role.
+            </h2>
+            <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+              Every team member, from owners and admins to front desk and providers, learns
+              GrowthOS inside the platform across 5 tracks and 27 short lessons,
+              earning certificates as each track finishes. Training and certification then covers
+              your clinic&apos;s own SOPs.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
       {/* 2. Problem */}
       <section className="section-padding-sm bg-cream relative overflow-hidden">
         <div className="container-tight relative z-10">

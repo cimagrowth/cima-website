@@ -492,6 +492,11 @@ const Demo = () => {
             What happens after the call
           </h2>
           <SetupSteps />
+          <p className="mt-6 text-base leading-relaxed text-muted-foreground">
+            GrowthOS Bootcamp then teaches every team member, from owners and admins to front desk
+            and providers, inside the platform: 5 tracks and 27 short lessons, with a certificate as
+            each track finishes.
+          </p>
         </div>
       </section>
     </>

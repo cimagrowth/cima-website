@@ -13,7 +13,10 @@ export default function SetupAndIntegrations() {
           <p className="text-[17px] leading-relaxed text-teal-deep/80">
             Your existing website forms connect from the first day, so every inquiry lands in one inbox. Your
             domain, sending email, texting registration and EHR are checked against the live systems, not
-            a checkbox. Guided onboarding then walks your team through the Map, stage by stage.
+            a checkbox. Guided onboarding walks your team through the Map, stage by stage.
+            GrowthOS Bootcamp teaches every role, from owners and admins to front desk and
+            providers, across 5 tracks and 27 short lessons, with a certificate as each track
+            finishes.
           </p>
         </div>
         <IntegrationsPanel className="lg:col-span-6" />

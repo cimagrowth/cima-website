@@ -12,7 +12,7 @@ import MapExplorer from '@/components/home/MapExplorer';
 import { buildExplorerStages, explorerSourceKeys } from '@/components/map/explorer-data';
 import SourcesList from '@/components/map/SourcesList';
 import { WRAP } from '@/components/map/ui';
-import { ANY_EHR_LINE, EHR_SYSTEMS } from '@/content/integrations';
+import { ANY_EHR_LINE, EHR_LIST_COPY } from '@/content/integrations';
 import { buildSolutionSchema } from '@/lib/solution-jsonld';
 import { AUDIT_CTA, AUDIT_URL } from '@/content/audit';
 import { SITE_STATS } from '@/lib/site-stats';
@@ -146,7 +146,7 @@ const content: SolutionLandingProps = {
     {
       question: 'Does it work with our EHR or existing CRM?',
       answer:
-        `Yes. GrowthOS integrates with ${EHR_SYSTEMS.join(', ')}. ${ANY_EHR_LINE} It connects to Salesforce, HubSpot, GoHighLevel and Zoho, so you can start on GrowthOS while still on your old CRM and move over fully when ready.`,
+        `Yes. ${EHR_LIST_COPY} ${ANY_EHR_LINE} It connects to Salesforce, HubSpot, GoHighLevel and Zoho, so you can start on GrowthOS while still on your old CRM and move over fully when ready.`,
     },
   ],
   related: {

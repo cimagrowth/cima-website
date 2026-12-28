@@ -261,6 +261,18 @@ const crmCards = [
     description:
       "Patients can move their own appointment from the confirmation message.",
   },
+  {
+    icon: Calendar,
+    title: "Patient Waiting Room (Add-on)",
+    description:
+      "Send waiting room updates by WhatsApp or email, check in today's appointments in one click, and run a Room Board and tablet kiosk at the front desk, with an optional front-desk checklist.",
+  },
+  {
+    icon: Search,
+    title: "AI duplicate-field checks",
+    description:
+      "When staff create a patient field, GrowthOS flags one that already means the same thing. Admins can review overlapping fields without changing any data.",
+  },
 ];
 
 const marketingCards = [
@@ -377,6 +389,12 @@ const reportingCards = [
     title: "Funnel Analytics",
     description: "See exactly where patients drop off and optimize each stage.",
   },
+  {
+    icon: Calendar,
+    title: "Daily Activity",
+    description:
+      "Track daily calls, texts and virtual appointment outcomes by office and staff member, with CSV and Excel exports that leave patient details out.",
+  },
 ];
 
 const recordsCards = [
@@ -396,7 +414,13 @@ const recordsCards = [
     icon: Mic,
     title: "AI Scribe (Add-on)",
     description:
-      "Visit notes written in your template from the room, a call, dictation or a video visit, with the patient's consent.",
+      "Visit notes written in your template from the room, a call, dictation or a video visit, with the patient's consent. Virtual visits switch microphones automatically if one drops, and AI Scribe alerts the clinician if no audio is coming through.",
+  },
+  {
+    icon: FileText,
+    title: "Two-way chart filing",
+    description:
+      "Where the chart connection supports it, call notes, visit notes and documents file to the patient's chart, and provider busy times stay synced with booking calendars.",
   },
 ];
 
@@ -417,7 +441,7 @@ const enterpriseCards = [
     icon: Settings,
     title: "API & Integrations",
     description:
-      "Full API access for connecting to EMRs, billing systems, and existing tools. Runs alongside HubSpot, Salesforce, or Tebra during migration.",
+      "Full API access for connecting to EMRs, billing systems, and existing tools. Runs alongside HubSpot or Salesforce during migration.",
   },
   {
     icon: UserCheck,

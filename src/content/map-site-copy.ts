@@ -84,6 +84,10 @@ export const SITE_FEATURE_COPY: Record<string, SiteFeatureCopy> = {
   "Booking and appointment automations": {
     name: "Appointments",
   },
+  "Patient Waiting Room": {
+    description:
+      "Patients see their place in line and wait time on their own phone. Send waiting room updates by WhatsApp or email, check in today's appointments in one click, and run a Room Board and tablet kiosk at the front desk, with an optional front-desk checklist.",
+  },
   "Pipelines with leak stages": {
     name: "Pipeline follow-ups",
     description: PIPELINE_FOLLOW_UPS,
